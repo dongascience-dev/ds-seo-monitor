@@ -161,15 +161,43 @@ const BOT_GROUPS = [
     key: 'training',
     label: 'AI 학습 수집',
     why:
-      '모델 학습에 콘텐츠를 가져가는 봇. 닷컴은 막는 것이 방침이라 ' +
-      '여기서는 차단이 정상이다. 열려 있는 쪽이 확인 대상이다.',
+      '모델 학습에 콘텐츠를 가져가는 봇. **기대값이 서비스마다 다르다** — ' +
+      '닷컴은 차단이 현행 설정이고, d라이브러리·DS스토어는 전면 허용이 현행이라 ' +
+      '차단이 곧 현행 변경이다. 전사 방침으로 정해진 것이 아니다.',
+    /*
+     * 기본 기대값. 명시되지 않은 호스트에만 적용된다.
+     *
+     * 예전에는 이 한 줄을 세 서비스에 그대로 들이댔다. 그래서 전면 허용이
+     * **권고 사항**인 DS스토어가 자기 문서대로 운영하면서 「주의」를 맞았다.
+     * 닷컴의 현행 설정을 전사 방침으로 일반화한 것이 원인이다.
+     */
     expect: 'block',
+    expectBy: { dl: 'pending', store: 'pending' },
+    pendingWhy:
+      '현행이 전면 허용이라 차단이 곧 현행 변경이다. 저작권·라이선싱이 걸린 ' +
+      '콘텐츠 정책 판단이라 작업자가 단독으로 정할 수 없고 결재를 기다린다.',
     bots: [
       { ua: 'GPTBot', role: 'OpenAI 학습' },
       { ua: 'ClaudeBot', role: 'Anthropic 학습' },
-      { ua: 'Google-Extended', role: '구글 제미나이 학습' },
+      {
+        ua: 'Google-Extended',
+        role: '제미나이 학습 + 답변 인용',
+        // 「학습」 으로만 적으면 차단이 순이득처럼 읽힌다. 실제로는 비용이 붙는다.
+        caveat:
+          '한 토큰이 학습 제공과 Gemini 답변 인용을 **함께** 제어한다. ' +
+          '차단하면 Gemini 인용에서도 빠진다. 구글 검색 노출에는 영향 없다.',
+      },
       { ua: 'Applebot-Extended', role: '애플 인텔리전스 학습' },
-      { ua: 'Meta-ExternalAgent', role: '메타 AI 학습' },
+      {
+        ua: 'Meta-ExternalAgent',
+        role: '메타 AI 학습',
+        // 닷컴에서만 열려 있다. 빠뜨린 것이 아니라 결정을 기다리는 중이다.
+        expectBy: { donga: 'pending' },
+        pendingWhy:
+          '닷컴에서 예전부터 허용돼 있었다. 빼는 것 자체가 학습 정책 결정이라 ' +
+          '현행을 유지한 상태다. 메타 공유 미리보기는 facebookexternalhit 이 ' +
+          '담당하므로 이걸 빼도 미리보기는 영향받지 않는다.',
+      },
       { ua: 'CCBot', role: 'Common Crawl 공개 말뭉치' },
       { ua: 'Bytespider', role: '바이트댄스 학습' },
     ],

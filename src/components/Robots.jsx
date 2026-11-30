@@ -21,9 +21,30 @@ import { SERVICES } from '../lib/format.js';
  * 상세 페이지 구조가 제각각이라 같은 잣대로 채점하면 숫자가 거짓말을 한다.
  */
 
+/**
+ * 이 봇이 이 서비스에서 어떤 상태여야 하는가.
+ *
+ * 기대값은 전사 공통이 아니다. 닷컴은 학습봇 차단이 현행이지만 d라이브러리·
+ * DS스토어는 전면 허용이 현행이고, 커머스는 전면 허용 자체가 권고다. 한 값을
+ * 세 서비스에 들이대면 자기 문서대로 운영하는 쪽이 경고를 맞는다.
+ *
+ * 'pending' 은 "아직 정해지지 않았다" 이다. 허용도 차단도 틀린 것이 아니라서
+ * 판정하지 않고, 결정을 기다리는 중이라는 사실만 알린다.
+ */
+function expectFor(group, bot, serviceKey) {
+  return bot?.expectBy?.[serviceKey] ?? group.expectBy?.[serviceKey] ?? group.expect;
+}
+
+/** 결재를 기다리는 상태라면 그 사유. 봇별 사유가 그룹 사유보다 우선한다. */
+function pendingWhyFor(group, bot) {
+  return bot?.pendingWhy ?? group.pendingWhy ?? null;
+}
+
 /** 그룹의 기대(열려야 / 막혀야)와 실제를 맞춰 본다. */
 function verdict(allowed, expect) {
   if (allowed === null || allowed === undefined) return { label: '확인 못함', cls: 'info' };
+  // 정해지지 않은 건 맞고 틀림이 없다. 색으로 판정하지 않는다.
+  if (expect === 'pending') return { label: allowed ? '허용' : '차단', cls: 'info' };
   const asExpected = expect === 'block' ? !allowed : allowed;
   return {
     label: allowed ? '허용' : '차단',
@@ -67,8 +88,10 @@ function findings(e, catalog) {
       ),
     });
   } else if (e.robots.defaultAllow === false) {
+    // 결함이 아니라 **고른 방식**이다. Googlebot 차단·CSS 차단 같은 실제 장애와
+    // 같은 등급으로 매주 띄우면 진짜 봐야 할 것이 묻힌다.
     out.push({
-      level: 'crit',
+      level: 'info',
       text: (
         <>
           <b>허용 목록 밖은 전부 차단</b>입니다. 이름을 적어 둔 {named}종만 통과하고,{' '}
@@ -80,19 +103,39 @@ function findings(e, catalog) {
   }
 
   for (const g of catalog) {
-    const mismatched = g.bots.filter((b) =>
-      g.expect === 'block' ? bots[b.ua] === true : bots[b.ua] === false,
+    // 기대값이 'pending' 인 봇은 판정 대상이 아니다. 따로 모아 결재 대기로 알린다.
+    const pending = g.bots.filter(
+      (b) => expectFor(g, b, e.key) === 'pending' && bots[b.ua] === true,
     );
+    if (pending.length > 0) {
+      const names = pending.map((b) => `${b.ua}(${b.role})`).join(' · ');
+      const why = pendingWhyFor(g, pending[0]);
+      out.push({
+        level: 'pending',
+        text: (
+          <>
+            <b>{g.label}</b> 봇 {pending.length}종이 열려 있습니다 — {names}.{' '}
+            {why} <b>빠뜨린 것이 아니라 결정을 기다리는 중</b>입니다.
+          </>
+        ),
+      });
+    }
+
+    const mismatched = g.bots.filter((b) => {
+      const expect = expectFor(g, b, e.key);
+      if (expect === 'pending') return false;
+      return expect === 'block' ? bots[b.ua] === true : bots[b.ua] === false;
+    });
     if (mismatched.length === 0) continue;
     const names = mismatched.map((b) => `${b.ua}(${b.role})`).join(' · ');
     out.push(
-      g.expect === 'block'
+      expectFor(g, mismatched[0], e.key) === 'block'
         ? {
             level: 'warn',
             text: (
               <>
-                <b>{g.label}</b> 봇이 열려 있습니다 — {names}. 학습 수집은 막는 것이 방침인데
-                이 봇들은 통과합니다. 방침이 바뀐 것인지 빠뜨린 것인지 확인이 필요합니다.
+                <b>{g.label}</b> 봇이 열려 있습니다 — {names}. <b>이 서비스</b>는 차단이
+                현행 설정인데 이 봇들은 통과합니다. 설정이 바뀐 것인지 확인이 필요합니다.
               </>
             ),
           }
@@ -151,10 +194,22 @@ function findings(e, catalog) {
   return out;
 }
 
-const LEVEL_LABEL = { crit: '확인 필요', warn: '주의', info: '참고', good: '이상 없음' };
+/*
+ * 「결재 대기」 를 따로 둔 이유 — 정책이 **정해지지 않은 것**과 정책을 **어긴 것**은
+ * 다르다. 둘을 같은 등급으로 띄우면 결정권자의 답을 기다리는 상태가 작업자의
+ * 실수처럼 읽힌다.
+ */
+const LEVEL_LABEL = {
+  crit: '확인 필요',
+  warn: '주의',
+  pending: '결재 대기',
+  info: '참고',
+  good: '이상 없음',
+};
 const LEVEL_COLOR = {
   crit: 'var(--crit)',
   warn: 'var(--warn)',
+  pending: 'var(--pending)',
   info: 'var(--info)',
   good: 'var(--good)',
 };
@@ -324,7 +379,7 @@ export function RobotsSection({ readiness }) {
             <div className="ins">
               {findings(e, catalog).map((f, i) => (
                 <div className="ins-row" style={{ '--c': LEVEL_COLOR[f.level] }} key={i}>
-                  <span className={`pill ${f.level === 'good' ? 'good' : f.level}`}>
+                  <span className={`pill ${f.level}`}>
                     {LEVEL_LABEL[f.level]}
                   </span>
                   <span className="txt">{f.text}</span>
@@ -358,12 +413,41 @@ export function RobotsSection({ readiness }) {
                   <td colSpan={entries.length + 1}>
                     <div style={{ fontWeight: 800 }}>
                       {g.label}
-                      <span
-                        className={`pill ${g.expect === 'block' ? 'warn' : 'good'}`}
-                        style={{ marginLeft: 8 }}
-                      >
-                        {g.expect === 'block' ? '차단이 정상' : '허용이 정상'}
-                      </span>
+                      {/*
+                        기대값이 서비스마다 갈리면 머리행에 하나로 적을 수 없다.
+                        한 값을 적어 두면 나머지 서비스가 전부 어긋난 것처럼 읽힌다.
+                      */}
+                      {(() => {
+                        const kinds = [
+                          ...new Set(
+                            entries.flatMap((e) =>
+                              g.bots.map((b) => expectFor(g, b, e.key)),
+                            ),
+                          ),
+                        ];
+                        if (kinds.length > 1) {
+                          return (
+                            <span className="pill info" style={{ marginLeft: 8 }}>
+                              서비스별로 다름
+                            </span>
+                          );
+                        }
+                        const only = kinds[0];
+                        return (
+                          <span
+                            className={`pill ${
+                              only === 'pending' ? 'pending' : only === 'block' ? 'warn' : 'good'
+                            }`}
+                            style={{ marginLeft: 8 }}
+                          >
+                            {only === 'pending'
+                              ? '결재 대기'
+                              : only === 'block'
+                                ? '차단이 정상'
+                                : '허용이 정상'}
+                          </span>
+                        );
+                      })()}
                     </div>
                     <div style={{ fontSize: 'var(--t-sm)', color: 'var(--muted)', fontWeight: 500 }}>
                       {g.why}
@@ -391,9 +475,22 @@ export function RobotsSection({ readiness }) {
                         <div style={{ fontSize: 'var(--t-sm)', color: 'var(--muted)' }}>
                           {b.role}
                         </div>
+                        {/* 차단의 대가가 있는 봇은 그 사실을 이름 옆에 적는다. */}
+                        {b.caveat && (
+                          <div
+                            style={{
+                              fontSize: 'var(--t-xs)',
+                              color: 'var(--warn)',
+                              fontWeight: 600,
+                              marginTop: 2,
+                            }}
+                          >
+                            {b.caveat}
+                          </div>
+                        )}
                       </td>
                       {entries.map((e) => {
-                        const v = verdict(e.robots.bots[b.ua], g.expect);
+                        const v = verdict(e.robots.bots[b.ua], expectFor(g, b, e.key));
                         return (
                           <td className="n" key={e.key}>
                             <span className={`pill ${v.cls}`}>{v.label}</span>
