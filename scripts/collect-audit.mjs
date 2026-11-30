@@ -82,7 +82,17 @@ const SERVICES = [
     name: 'DS스토어',
     origin: 'https://dsstore.dongascience.com',
     gscRegex: '^https?://dsstore\\.dongascience\\.com/',
-    contentEstimate: { value: 447, source: 'GSC 노출 상품 수 (하한)' },
+    /**
+     * 447(GSC 노출 상품 수)은 2026-09-29 하한이었는데 사이트맵이 4,260건으로
+     * 늘면서 분자가 분모를 넘어 953% 가 찍혔다. 독립 집계 수단이 없어 사이트맵
+     * 수록 건수를 쓰되, 분자와 같은 출처라 derived 로 표시한다 — 이 항목은
+     * 구조적으로 100% 가 되므로 note 에 그 사실을 적는다.
+     */
+    contentEstimate: {
+      value: 4260,
+      source: '사이트맵 /product/ 수록 건수 (2026-11-30)',
+      derived: true,
+    },
     classify: (path) => {
       if (/^\/search/.test(path)) return 'search';
       if (/^\/product\//.test(path)) return 'detail';
@@ -524,6 +534,18 @@ function inspect(html, url) {
 
 const round = (n) => Math.round(n * 10) / 10;
 const share = (hit, total) => (total > 0 ? hit / total : 0);
+
+/**
+ * "핵심 상세 수록" 의 분모.
+ *
+ * 전체 콘텐츠 수는 크롤로 못 세서 손으로 적어 둔 추정치를 쓰는데, 그 값은
+ * 적어 둔 날에 멈춰 있고 사이트맵은 계속 자란다. 추정치가 수록 건수보다
+ * 작아지면 비율이 100% 를 넘는다 (실제로 store 가 4260/447 = 953% 였다).
+ * 전체 콘텐츠가 사이트맵에 실린 것보다 적을 수는 없으므로 수록 건수를
+ * 바닥으로 삼는다. 추정치가 낡은 것은 바닥이 적용됐다는 사실로 드러나고,
+ * note 가 그걸 적는다 — 조용히 100% 로 보이게 두지 않는다.
+ */
+const denomOf = (m) => Math.max(m.contentEstimate.value, m.sitemap.buckets.detail ?? 0);
 const pctLabel = (hit, total) =>
   total > 0 ? `${hit}/${total} · ${(share(hit, total) * 100).toFixed(1)}%` : '측정 없음';
 
@@ -702,7 +724,7 @@ function buildRubric(measured) {
           false,
           (m) => {
             const n = m.sitemap.buckets.detail ?? 0;
-            const r = share(n, m.contentEstimate.value);
+            const r = share(n, denomOf(m));
             // 뉴스 사이트가 카테고리당 최신 N건만 롤링으로 제출하는 것은 흔한
             // 방식이라 그 자체는 실패가 아니다. 비율만 보면(닷컴 0.45%) 정상
             // 운영을 0점으로 찍게 되므로, "전량 / 롤링 수록 / 흔적만 / 없음"
@@ -712,8 +734,17 @@ function buildRubric(measured) {
             if (n > 0) return 3; // 몇 건 남아 있을 뿐 수록 체계가 없음
             return 0;
           },
-          (m) =>
-            `${m.sitemap.buckets.detail ?? 0}/${m.contentEstimate.value.toLocaleString('ko-KR')} · ${(share(m.sitemap.buckets.detail ?? 0, m.contentEstimate.value) * 100).toFixed(2)}%`,
+          (m) => {
+            const n = m.sitemap.buckets.detail ?? 0;
+            const denom = denomOf(m);
+            const pct = (share(n, denom) * 100).toFixed(2);
+            const why = m.contentEstimate.derived
+              ? ' · 분모=사이트맵 수록분(독립 집계 아님)'
+              : denom > m.contentEstimate.value
+                ? ` · 분모 보정(추정치 ${m.contentEstimate.value.toLocaleString('ko-KR')} 이 수록 건수보다 적음)`
+                : '';
+            return `${n}/${denom.toLocaleString('ko-KR')} · ${pct}%${why}`;
+          },
           '전량(90%+) 20 / 롤링 수록(0.1%+) 10 / 흔적만 3 / 0건 0 — 분모는 추정치이고 단계 경계는 판단이다',
         ),
         item(

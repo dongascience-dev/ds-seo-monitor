@@ -6,8 +6,19 @@ name: update
 
 on:
   schedule:
-    # 매일 00:20 UTC = 09:20 KST. GSC 는 2~3일 지연되므로 자주 돌릴 이유가 없다.
-    - cron: '20 0 * * *'
+    # 매일 19:37 UTC = 04:37 KST(다음 날).
+    #
+    # 원래 00:20 UTC(09:20 KST)였는데 2026-11-01 부터 실제 발화가 6~10시간씩
+    # 밀렸다(10월 +41~66분 → 11월 +353~586분). GitHub 의 스케줄러는 혼잡할수록
+    # 큐에 쌓고 정시 실행을 보장하지 않는데, 00:00 UTC 전후와 정각·30분은 cron
+    # 이 가장 몰리는 구간이다. 결과적으로 데이터가 KST 오후 늦게 들어와서
+    # 아침에 보면 늘 전날 값이었다.
+    #
+    # 그래서 혼잡이 덜한 시간대의 어정쩡한 분으로 옮긴다. 몇 시간 밀리더라도
+    # KST 업무 시작(09:00) 전에 끝나도록 새벽에 둔다. GSC 는 2~3일 지연되므로
+    # 시각 자체가 데이터 신선도를 바꾸지는 않는다 — 바뀌는 것은 "아침에 봤을 때
+    # 오늘 값이 있는가" 뿐이다.
+    - cron: '37 19 * * *'
   push:
     branches: [main]
   workflow_dispatch:
@@ -59,7 +70,7 @@ jobs:
         run: node scripts/collect-ga4.mjs
 
       # 준비도 감사는 세 사이트를 450건쯤 크롤한다. 사이트맵·robots·마크업은
-      # 매일 바뀌는 값이 아니라 월요일에만 돌린다 (UTC 월요일 = KST 월요일 아침).
+      # 매일 바뀌는 값이 아니라 월요일에만 돌린다.
       - name: 준비도 감사 (주 1회)
         if: github.event_name != 'push'
         env:
@@ -67,7 +78,9 @@ jobs:
           # 수동 실행은 요일과 무관하게 돌린다.
           FORCE_AUDIT: ${{ github.event_name == 'workflow_dispatch' && 'yes' || '' }}
         run: |
-          DOW=$(date -u +%u)   # 1=월요일
+          # 요일은 KST 로 센다. cron 이 19:37 UTC 라 UTC 요일과 KST 요일이
+          # 어긋난다 — UTC 기준으로 세면 KST 화요일 새벽에 "월요일" 로 돌게 된다.
+          DOW=$(TZ=Asia/Seoul date +%u)   # 1=월요일
           if [ "$DOW" = "1" ] || [ -n "$FORCE_AUDIT" ]; then
             node scripts/collect-audit.mjs --max=150
           else
