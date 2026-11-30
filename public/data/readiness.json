@@ -1,7 +1,7 @@
 {
-  "measuredAt": "2026-11-23",
-  "generatedAt": "2026-11-23T07:54:16.588Z",
-  "source": "자동 측정 — robots.txt · sitemap.xml · 상세 페이지 크롤 (서비스당 최대 150건)",
+  "measuredAt": "2026-11-30",
+  "generatedAt": "2026-11-30T04:09:50.596Z",
+  "source": "자동 측정 — robots.txt · sitemap.xml · 상세 페이지 크롤 (서비스당 최대 300건)",
   "caveat": "배점(가중치)은 업계 표준이 아니라 이 문서의 선택이다. 충족률은 실측이므로 서비스 간 순서는 신뢰할 수 있으나, 절대 점수는 배점을 바꾸면 달라진다. \"핵심 상세 수록\" 항목의 분모(전체 콘텐츠 수)만 추정치이며 auto:false 로 표시했다.",
   "services": [
     "donga",
@@ -31,13 +31,13 @@
           "rule": "7일 내 갱신 20 / 1년 내 10 / 그 이상·없음 0",
           "scores": {
             "donga": 20,
-            "dl": 0,
-            "store": 0
+            "dl": 10,
+            "store": 20
           },
           "notes": {
-            "donga": "2026-11-23T05:18:00.000Z · 0일 전",
-            "dl": "2024-04-22T01:12:33+00:00 · 945일 전",
-            "store": "2024-03-05T05:20:22+00:00 · 993일 전"
+            "donga": "2026-11-30T03:14:00.000Z · 0일 전",
+            "dl": "2026-11-10 · 20일 전",
+            "store": "2026-11-26 · 4일 전"
           }
         },
         {
@@ -47,13 +47,13 @@
           "rule": "전량(90%+) 20 / 롤링 수록(0.1%+) 10 / 흔적만 3 / 0건 0 — 분모는 추정치이고 단계 경계는 판단이다",
           "scores": {
             "donga": 10,
-            "dl": 3,
-            "store": 0
+            "dl": 10,
+            "store": 20
           },
           "notes": {
             "donga": "241/80,094 · 0.30%",
-            "dl": "2/34,700 · 0.01%",
-            "store": "0/447 · 0.00%"
+            "dl": "393/34,700 · 1.13%",
+            "store": "4260/447 · 953.02%"
           }
         },
         {
@@ -62,14 +62,14 @@
           "auto": true,
           "rule": "10% 미만 15 / 30% 미만 8 / 그 이상 0",
           "scores": {
-            "donga": 0,
-            "dl": 0,
+            "donga": 15,
+            "dl": 15,
             "store": 15
           },
           "notes": {
-            "donga": "중복·검색결과 120/382 · 31.4%",
-            "dl": "중복·검색결과 22/47 · 46.8%",
-            "store": "중복·검색결과 7/145 · 4.8%"
+            "donga": "중복·검색결과 0/255 · 0.0%",
+            "dl": "중복·검색결과 0/1720 · 0.0%",
+            "store": "중복·검색결과 0/4547 · 0.0%"
           }
         },
         {
@@ -78,14 +78,14 @@
           "auto": true,
           "rule": "충족률 × 15 (연속값)",
           "scores": {
-            "donga": 14.7,
+            "donga": 15,
             "dl": 0,
             "store": 15
           },
           "notes": {
-            "donga": "147/150 · 98.0%",
-            "dl": "0/103 · 0.0%",
-            "store": "150/150 · 100.0%"
+            "donga": "298/298 · 100.0%",
+            "dl": "0/300 · 0.0%",
+            "store": "300/300 · 100.0%"
           }
         },
         {
@@ -94,14 +94,14 @@
           "auto": true,
           "rule": "자기만의 <title> 을 가진 페이지 비율 × 15 — 같은 제목을 나눠 쓰면 그 페이지들은 세지 않는다",
           "scores": {
-            "donga": 15,
+            "donga": 14.6,
             "dl": 14.7,
             "store": 15
           },
           "notes": {
-            "donga": "150/150 · 100.0%",
-            "dl": "101/103 · 98.1% · 같은 제목 최다 2건",
-            "store": "150/150 · 100.0%"
+            "donga": "291/298 · 97.7% · 같은 제목 최다 3건",
+            "dl": "294/300 · 98.0% · 같은 제목 최다 2건",
+            "store": "300/300 · 100.0%"
           }
         },
         {
@@ -110,14 +110,14 @@
           "auto": true,
           "rule": "있기만 하면 되는 항목이라 배점을 낮췄다. 내용이 갈리는지는 AEO 의 설명 고유성에서 본다",
           "scores": {
-            "donga": 3.6,
-            "dl": 4.5,
-            "store": 3.3
+            "donga": 5,
+            "dl": 4.4,
+            "store": 5
           },
           "notes": {
-            "donga": "107/150 · 71.3%",
-            "dl": "93/103 · 90.3%",
-            "store": "100/150 · 66.7%"
+            "donga": "298/298 · 100.0%",
+            "dl": "263/300 · 87.7%",
+            "store": "300/300 · 100.0%"
           }
         },
         {
@@ -150,13 +150,13 @@
           "rule": "충족률 × 30 (연속값)",
           "scores": {
             "donga": 30,
-            "dl": 0,
+            "dl": 30,
             "store": 0
           },
           "notes": {
-            "donga": "150/150 · 100.0% · WebSite, NewsArticle",
-            "dl": "0/103 · 0.0%",
-            "store": "0/150 · 0.0%"
+            "donga": "298/298 · 100.0% · WebSite, NewsArticle",
+            "dl": "300/300 · 100.0% · WebSite, Product",
+            "store": "0/300 · 0.0%"
           }
         },
         {
@@ -170,9 +170,9 @@
             "store": 0
           },
           "notes": {
-            "donga": "150/150 · 100.0%",
-            "dl": "0/103 · 0.0%",
-            "store": "0/150 · 0.0%"
+            "donga": "298/298 · 100.0%",
+            "dl": "0/300 · 0.0%",
+            "store": "0/300 · 0.0%"
           }
         },
         {
@@ -181,14 +181,14 @@
           "auto": true,
           "rule": "meta description 충족률 × 15",
           "scores": {
-            "donga": 10.7,
-            "dl": 13.5,
-            "store": 10
+            "donga": 15,
+            "dl": 13.2,
+            "store": 15
           },
           "notes": {
-            "donga": "107/150 · 71.3%",
-            "dl": "93/103 · 90.3%",
-            "store": "100/150 · 66.7%"
+            "donga": "298/298 · 100.0%",
+            "dl": "263/300 · 87.7%",
+            "store": "300/300 · 100.0%"
           }
         },
         {
@@ -197,14 +197,14 @@
           "auto": true,
           "rule": "자기만의 설명을 가진 페이지 비율 × 10 — 답변 엔진이 페이지를 구별하려면 요약문이 갈려야 한다",
           "scores": {
-            "donga": 6.9,
-            "dl": 7.5,
-            "store": 6.3
+            "donga": 9.9,
+            "dl": 6.1,
+            "store": 5.6
           },
           "notes": {
-            "donga": "103/150 · 68.7% · 같은 설명 최다 2건",
-            "dl": "77/103 · 74.8% · 같은 설명 최다 7건",
-            "store": "95/150 · 63.3% · 같은 설명 최다 3건"
+            "donga": "296/298 · 99.3% · 같은 설명 최다 2건",
+            "dl": "182/300 · 60.7% · 같은 설명 최다 11건",
+            "store": "168/300 · 56.0% · 같은 설명 최다 29건"
           }
         },
         {
@@ -218,9 +218,9 @@
             "store": 0
           },
           "notes": {
-            "donga": "0/150 · 0.0%",
-            "dl": "0/103 · 0.0%",
-            "store": "0/150 · 0.0%"
+            "donga": "0/298 · 0.0%",
+            "dl": "0/300 · 0.0%",
+            "store": "0/300 · 0.0%"
           }
         },
         {
@@ -229,14 +229,14 @@
           "auto": true,
           "rule": "충족률 × 10 (연속값)",
           "scores": {
-            "donga": 9.8,
+            "donga": 10,
             "dl": 0,
             "store": 10
           },
           "notes": {
-            "donga": "147/150 · 98.0%",
-            "dl": "0/103 · 0.0%",
-            "store": "150/150 · 100.0%"
+            "donga": "298/298 · 100.0%",
+            "dl": "0/300 · 0.0%",
+            "store": "300/300 · 100.0%"
           }
         }
       ]
@@ -268,12 +268,12 @@
           "auto": true,
           "rule": "허용 30 / 차단 0",
           "scores": {
-            "donga": 0,
+            "donga": 30,
             "dl": 30,
             "store": 30
           },
           "notes": {
-            "donga": "ChatGPT 실시간 조회 · 차단",
+            "donga": "ChatGPT 실시간 조회 · 허용",
             "dl": "ChatGPT 실시간 조회 · 허용",
             "store": "ChatGPT 실시간 조회 · 허용"
           }
@@ -321,7 +321,7 @@
             "store": 25
           },
           "notes": {
-            "donga": "허용 목록 밖 전부 차단 · 이름 적힌 11종만 통과",
+            "donga": "허용 목록 밖 전부 차단 · 이름 적힌 25종만 통과",
             "dl": "목록에 없는 봇도 통과",
             "store": "목록에 없는 봇도 통과"
           }
@@ -509,14 +509,14 @@
           "Googlebot": true,
           "Bingbot": true,
           "Yeti": true,
-          "Daumoa": false,
-          "Applebot": false,
+          "Daumoa": true,
+          "Applebot": true,
           "OAI-SearchBot": true,
-          "ChatGPT-User": false,
+          "ChatGPT-User": true,
           "Claude-SearchBot": true,
-          "Claude-User": false,
+          "Claude-User": true,
           "PerplexityBot": true,
-          "Perplexity-User": false,
+          "Perplexity-User": true,
           "GPTBot": false,
           "ClaudeBot": false,
           "Google-Extended": false,
@@ -526,8 +526,8 @@
           "Bytespider": false,
           "facebookexternalhit": true,
           "Twitterbot": true,
-          "kakaotalk-scrap": false,
-          "Slackbot-LinkExpanding": false
+          "kakaotalk-scrap": true,
+          "Slackbot-LinkExpanding": true
         },
         "defaultAllow": false,
         "hasCatchAll": true,
@@ -535,67 +535,73 @@
           "googlebot",
           "bingbot",
           "yeti",
-          "meta-externalagent",
+          "daumoa",
+          "daum",
+          "daumoa-image",
+          "applebot",
           "twitterbot",
           "facebookexternalhit",
+          "kakaotalk-scrap",
+          "slackbot-linkexpanding",
+          "meta-externalagent",
           "oai-searchbot",
           "claude-searchbot",
           "perplexitybot",
+          "chatgpt-user",
+          "claude-user",
+          "perplexity-user",
+          "meta-externalfetcher",
           "gptbot",
-          "claudebot"
+          "claudebot",
+          "applebot-extended",
+          "ccbot",
+          "bytespider",
+          "amazonbot"
         ],
         "sitemaps": [
           "https://www.dongascience.com/sitemap.xml"
         ],
-        "raw": "User-agent: Googlebot\nUser-agent: Bingbot\nUser-agent: Yeti\nUser-agent: Meta-ExternalAgent\nUser-agent: Twitterbot\nUser-agent: facebookexternalhit\nUser-agent: OAI-SearchBot\nUser-agent: Claude-SearchBot\nUser-agent: PerplexityBot\nAllow: /\nDisallow: /api/\nDisallow: /_next/\n\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: *\nDisallow: /\n\nSitemap: https://www.dongascience.com/sitemap.xml"
+        "raw": "User-agent: Googlebot\nUser-agent: Bingbot\nUser-agent: Yeti\nUser-agent: Daumoa\nUser-agent: Daum\nUser-agent: Daumoa-image\nUser-agent: Applebot\nUser-agent: Twitterbot\nUser-agent: facebookexternalhit\nUser-agent: kakaotalk-scrap\nUser-agent: Slackbot-LinkExpanding\nUser-agent: Meta-ExternalAgent\nUser-agent: OAI-SearchBot\nUser-agent: Claude-SearchBot\nUser-agent: PerplexityBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-User\nUser-agent: Perplexity-User\nUser-agent: Meta-ExternalFetcher\nAllow: /\nDisallow: /api/\nDisallow: /dotcom/api/\nDisallow: /_next/\nAllow: /_next/static/\nAllow: /_next/image\nContent-Signal: search=yes, ai-input=yes, ai-train=no, use=reference\n\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nUser-agent: Bytespider\nUser-agent: Amazonbot\nDisallow: /\nContent-Signal: ai-train=no, use=immediate\n\nUser-agent: *\nDisallow: /\nContent-Signal: ai-train=no, use=immediate\n\nSitemap: https://www.dongascience.com/sitemap.xml"
       },
       "renderAssets": {
         "total": 24,
-        "blocked": 24,
-        "prefixes": [
-          "/_next/static/"
-        ],
-        "samples": [
-          "/_next/static/chunks/cbfddaed-b971cc1ce2bc56ef.js",
-          "/_next/static/chunks/ea222dd0-958cd42a7e36353c.js",
-          "/_next/static/chunks/449-31478f506f6c38fb.js",
-          "/_next/static/chunks/main-app-ad9513c1b5e9a2ea.js",
-          "/_next/static/chunks/app/global-error-f1a92f04aa94c9a9.js"
-        ]
+        "blocked": 0,
+        "prefixes": [],
+        "samples": []
       },
       "sitemap": {
         "ok": true,
         "status": 200,
-        "total": 382,
+        "total": 255,
         "buckets": {
           "detail": 241,
-          "duplicate": 120,
+          "duplicate": 0,
           "search": 0,
-          "list": 18,
-          "other": 3
+          "list": 12,
+          "other": 2
         },
-        "newestLastmod": "2026-11-23T05:18:00.000Z",
+        "newestLastmod": "2026-11-30T03:14:00.000Z",
         "staleDays": 0,
         "dynamic": true
       },
       "detail": {
-        "requested": 150,
-        "ok": 150,
-        "failed": 0,
-        "source": "사이트맵",
-        "h1": 150,
-        "jsonLd": 150,
+        "requested": 300,
+        "ok": 298,
+        "failed": 2,
+        "source": "사이트맵 + GSC 노출",
+        "h1": 298,
+        "jsonLd": 298,
         "dateModified": 0,
-        "canonical": 147,
-        "description": 107,
+        "canonical": 298,
+        "description": 298,
         "titleUnique": {
-          "unique": 150,
-          "distinct": 150,
-          "topDup": 1
+          "unique": 291,
+          "distinct": 294,
+          "topDup": 3
         },
         "descUnique": {
-          "unique": 103,
-          "distinct": 105,
+          "unique": 296,
+          "distinct": 297,
           "topDup": 2
         },
         "softNotFound": 0,
@@ -641,11 +647,13 @@
         "defaultAllow": true,
         "hasCatchAll": true,
         "namedAgents": [],
-        "sitemaps": [],
-        "raw": "User-Agent: *\nAllow: /\n\n"
+        "sitemaps": [
+          "https://dl.dongascience.com/sitemap.xml"
+        ],
+        "raw": "User-Agent: *\nAllow: /\n\nSitemap: https://dl.dongascience.com/sitemap.xml\n"
       },
       "renderAssets": {
-        "total": 46,
+        "total": 39,
         "blocked": 0,
         "prefixes": [],
         "samples": []
@@ -653,40 +661,43 @@
       "sitemap": {
         "ok": true,
         "status": 200,
-        "total": 47,
+        "total": 1720,
         "buckets": {
-          "detail": 2,
+          "detail": 393,
           "duplicate": 0,
-          "search": 22,
-          "list": 23,
+          "search": 0,
+          "list": 1327,
           "other": 0
         },
-        "newestLastmod": "2024-04-22T01:12:33+00:00",
-        "staleDays": 945,
+        "newestLastmod": "2026-11-10",
+        "staleDays": 20,
         "dynamic": false
       },
       "detail": {
-        "requested": 103,
-        "ok": 103,
+        "requested": 300,
+        "ok": 300,
         "failed": 0,
-        "source": "사이트맵 + GSC 노출",
+        "source": "사이트맵",
         "h1": 0,
-        "jsonLd": 0,
+        "jsonLd": 300,
         "dateModified": 0,
         "canonical": 0,
-        "description": 93,
+        "description": 263,
         "titleUnique": {
-          "unique": 101,
-          "distinct": 102,
+          "unique": 294,
+          "distinct": 297,
           "topDup": 2
         },
         "descUnique": {
-          "unique": 77,
-          "distinct": 81,
-          "topDup": 7
+          "unique": 182,
+          "distinct": 204,
+          "topDup": 11
         },
         "softNotFound": 0,
-        "jsonLdTypes": []
+        "jsonLdTypes": [
+          "WebSite",
+          "Product"
+        ]
       },
       "contentEstimate": {
         "value": 34700,
@@ -728,7 +739,7 @@
         "sitemaps": [
           "https://dsstore.dongascience.com/sitemap.xml"
         ],
-        "raw": "User-agent: *\nAllow: /\n\nsitemap: https://dsstore.dongascience.com/sitemap.xml"
+        "raw": "User-agent: *\nAllow: /\n\nSitemap: https://dsstore.dongascience.com/sitemap.xml\n"
       },
       "renderAssets": {
         "total": 36,
@@ -739,37 +750,37 @@
       "sitemap": {
         "ok": true,
         "status": 200,
-        "total": 145,
+        "total": 4547,
         "buckets": {
-          "detail": 0,
+          "detail": 4260,
           "duplicate": 0,
-          "search": 7,
-          "list": 138,
+          "search": 0,
+          "list": 287,
           "other": 0
         },
-        "newestLastmod": "2024-03-05T05:20:22+00:00",
-        "staleDays": 993,
-        "dynamic": false
+        "newestLastmod": "2026-11-26",
+        "staleDays": 4,
+        "dynamic": true
       },
       "detail": {
-        "requested": 150,
-        "ok": 150,
+        "requested": 300,
+        "ok": 300,
         "failed": 0,
-        "source": "GSC 노출",
+        "source": "사이트맵",
         "h1": 0,
         "jsonLd": 0,
         "dateModified": 0,
-        "canonical": 150,
-        "description": 100,
+        "canonical": 300,
+        "description": 300,
         "titleUnique": {
-          "unique": 150,
-          "distinct": 150,
+          "unique": 300,
+          "distinct": 300,
           "topDup": 1
         },
         "descUnique": {
-          "unique": 95,
-          "distinct": 97,
-          "topDup": 3
+          "unique": 168,
+          "distinct": 198,
+          "topDup": 29
         },
         "softNotFound": 0,
         "jsonLdTypes": []
