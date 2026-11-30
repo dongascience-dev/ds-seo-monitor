@@ -43,8 +43,12 @@ function pendingWhyFor(group, bot) {
 /** 그룹의 기대(열려야 / 막혀야)와 실제를 맞춰 본다. */
 function verdict(allowed, expect) {
   if (allowed === null || allowed === undefined) return { label: '확인 못함', cls: 'info' };
-  // 정해지지 않은 건 맞고 틀림이 없다. 색으로 판정하지 않는다.
-  if (expect === 'pending') return { label: allowed ? '허용' : '차단', cls: 'info' };
+  /*
+   * 정해지지 않은 건 맞고 틀림이 없다. 다만 회색(info)으로 두면 「확인 못함」
+   * 과 같은 색이 되어 "못 쟀다" 와 "아직 안 정했다" 가 섞이고, 카드의
+   * 「결재 대기」 뱃지와도 색이 끊긴다. 같은 상태는 같은 색으로 잇는다.
+   */
+  if (expect === 'pending') return { label: allowed ? '허용' : '차단', cls: 'pending' };
   const asExpected = expect === 'block' ? !allowed : allowed;
   return {
     label: allowed ? '허용' : '차단',
@@ -115,7 +119,8 @@ function findings(e, catalog) {
         text: (
           <>
             <b>{g.label}</b> 봇 {pending.length}종이 열려 있습니다 — {names}.{' '}
-            {why} <b>빠뜨린 것이 아니라 결정을 기다리는 중</b>입니다.
+            {why} <b>작업으로 고칠 항목이 아니라 정책 결정을 기다리는 상태</b>입니다 —{' '}
+            이 탭에서 손댈 것은 없습니다.
           </>
         ),
       });
@@ -394,6 +399,19 @@ export function RobotsSection({ readiness }) {
         <span className="eyebrow">Bot by bot</span>
         <h2>봇별 허용 · 차단</h2>
       </div>
+      {/*
+        색이 글자보다 많은 것을 말한다 — 같은 「허용」 이라도 기대대로인지,
+        어긋난 것인지, 아직 정해지지 않은 것인지가 색으로만 구분된다.
+        범례 없이 두면 읽는 사람이 색을 글자의 장식으로 본다.
+      */}
+      <p className="sec-note">
+        글자는 <b>실제 상태</b>, 색은 <b>판정</b>입니다.{' '}
+        <span className="pill good">초록</span> 기대한 그대로 ·{' '}
+        <span className="pill warn">주황</span> 기대와 어긋남 ·{' '}
+        <span className="pill crit">빨강</span> 열려 있어야 하는데 막힘 ·{' '}
+        <span className="pill pending">보라</span> 기대값이 정해지지 않음(결재 대기) ·{' '}
+        <span className="pill info">회색</span> 측정하지 못함
+      </p>
       <div className="tw">
         <table>
           <thead>
