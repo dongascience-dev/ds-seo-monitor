@@ -1680,5 +1680,51 @@
       "ctr": 0,
       "position": 0
     }
+  },
+  {
+    "weekStart": "2026-11-30",
+    "weekEnd": "2026-12-06",
+    "days": 7,
+    "collectedAt": "2026-12-08T06:33:37.120Z",
+    "services": {
+      "donga": {
+        "web": {
+          "clicks": 41861,
+          "impressions": 2882183,
+          "ctr": 0.014524060408377955,
+          "position": 6.650143658469986
+        },
+        "discover": {
+          "clicks": 255177,
+          "impressions": 6783830,
+          "ctr": 0.03761547680292696,
+          "position": null
+        }
+      },
+      "dl": {
+        "web": {
+          "clicks": 291,
+          "impressions": 34565,
+          "ctr": 0.008418920873716186,
+          "position": 7.6820483147692755
+        },
+        "discover": null
+      },
+      "store": {
+        "web": {
+          "clicks": 411,
+          "impressions": 7631,
+          "ctr": 0.05385925828855982,
+          "position": 6.802909186214126
+        },
+        "discover": null
+      }
+    },
+    "devHosts": {
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 4
+    }
   }
 ]
