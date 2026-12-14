@@ -238,14 +238,17 @@ async function get(url) {
       signal: ac.signal,
       redirect: 'follow',
     });
+    const body = res.ok ? await res.text() : '';
     return {
       ok: res.ok,
       status: res.status,
       redirected: res.redirected,
-      body: res.ok ? await res.text() : '',
+      body,
+      // 전송 크기가 아니라 본문 바이트다. gzip 해제 후 값이라 체감 용량보다 크다.
+      bytes: Buffer.byteLength(body),
     };
   } catch (error) {
-    return { ok: false, status: 0, body: '', error: String(error) };
+    return { ok: false, status: 0, body: '', bytes: 0, error: String(error) };
   } finally {
     clearTimeout(timer);
   }
@@ -460,12 +463,50 @@ function parseJsonLd(html) {
   )) {
     try {
       const parsed = JSON.parse(m[1].trim().replace(/\\u003c/g, '<'));
-      out.push(...(Array.isArray(parsed) ? parsed : [parsed]));
+      for (const node of Array.isArray(parsed) ? parsed : [parsed]) {
+        if (!node || typeof node !== 'object') continue;
+        out.push(node);
+        // @graph 로 여러 객체를 한 스크립트에 묶는 형태가 흔하다. 펼치지 않으면
+        // 안에 든 NewsArticle·Product 를 통째로 놓친다.
+        if (Array.isArray(node['@graph'])) out.push(...node['@graph'].filter(Boolean));
+      }
     } catch {
       // 깨진 JSON-LD 는 검색엔진도 못 읽는다. 없는 것으로 센다.
     }
   }
   return out;
+}
+
+/**
+ * 사이트 공통(보일러플레이트) 타입.
+ *
+ * 이 타입들은 사이트 전체를 설명할 뿐 **그 페이지가 무엇인지는 말해 주지 않는다.**
+ * WebSite 하나만 깔아 두고 전 페이지에 뿌리면 "JSON-LD 있음" 은 100% 가 되지만
+ * 검색엔진이 개별 페이지로 할 수 있는 일은 없다 — 실제로 d라이브러리가 그랬다.
+ * 그래서 "JSON-LD 보유" 와 "콘텐츠 타입 보유" 를 따로 센다.
+ *
+ * 허용 목록이 아니라 제외 목록인 이유는, 앞으로 새로 넣는 타입이 자동으로
+ * 콘텐츠로 잡히게 하기 위해서다. 목록에 없는 타입은 전부 콘텐츠로 센다.
+ */
+const SITE_LEVEL_TYPES = new Set([
+  'WebSite',
+  'Organization',
+  'WebPage',
+  'BreadcrumbList',
+  'SiteNavigationElement',
+  'SearchAction',
+  'ImageObject',
+]);
+
+/** 중첩·배열을 펼쳐 @type 문자열만 뽑는다. */
+function typesOf(objects) {
+  const out = [];
+  for (const o of objects) {
+    if (!o || typeof o !== 'object') continue;
+    const t = o['@type'];
+    if (t) out.push(...[].concat(t).filter((x) => typeof x === 'string'));
+  }
+  return [...new Set(out)];
 }
 
 const deepHas = (obj, key, depth = 0) => {
@@ -532,6 +573,60 @@ function renderAssetPaths(html, baseUrl) {
   return [...new Set(paths)];
 }
 
+/**
+ * img 의 alt 상태.
+ *
+ * 서버가 준 HTML 만 본다. 클라이언트에서 그리는 이미지는 여기 잡히지 않으므로
+ * 이 수치는 **하한**이다. 헤드리스 브라우저를 쓰는 외부 진단 도구보다 적게 나온다.
+ *
+ * alt 가 아예 없는 것과 alt="" 는 구분한다. 빈 alt 는 장식용 이미지의 올바른
+ * 표기라 결함이 아니다. 결함으로 세는 것은 속성 자체가 없는 경우뿐이다.
+ */
+function altStatus(html) {
+  const tags = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
+  return {
+    total: tags.length,
+    missing: tags.filter((tag) => !/\balt\s*=/i.test(tag)).length,
+    empty: tags.filter((tag) => /\balt\s*=\s*(["'])\s*\1/i.test(tag)).length,
+  };
+}
+
+/**
+ * https 페이지가 http:// 로 가리키는 곳.
+ *
+ * 링크와 리소스를 나눈다. 리소스는 브라우저가 차단하거나 경고를 띄우므로
+ * 실제 고장이고, 내부 링크는 리다이렉트로 흡수되지만 크롤 예산을 낭비한다.
+ * 외부 사이트로 나가는 http 링크는 우리가 고칠 수 없어 세지 않는다.
+ */
+function insecureRefs(html, url) {
+  if (!url.startsWith('https://')) return { links: [], assets: [] };
+  const root = new URL(url).hostname.split('.').slice(-2).join('.');
+  const internal = (raw) => {
+    try {
+      const host = new URL(raw).hostname.replace(/^www\./, '');
+      return host === root || host.endsWith('.' + root);
+    } catch {
+      return false;
+    }
+  };
+
+  const links = [];
+  for (const m of html.matchAll(/<a\b[^>]+href=["'](http:\/\/[^"']+)["']/gi)) {
+    if (internal(m[1])) links.push(m[1]);
+  }
+
+  // 리소스는 출처를 가리지 않는다. 외부 http 리소스도 혼합 콘텐츠로 차단된다.
+  const assets = [];
+  for (const m of html.matchAll(/<(?:img|script|iframe|source|video|audio)\b[^>]+src=["'](http:\/\/[^"']+)["']/gi)) {
+    assets.push(m[1]);
+  }
+  for (const m of html.matchAll(/<link\b[^>]+href=["'](http:\/\/[^"']+)["']/gi)) {
+    assets.push(m[1]);
+  }
+
+  return { links: [...new Set(links)], assets: [...new Set(assets)] };
+}
+
 function inspect(html, url) {
   const title = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '').trim();
   const desc = html.match(
@@ -550,10 +645,14 @@ function inspect(html, url) {
     // 빈 description 은 없는 것과 같다. 공백만 있는 경우도 거른다.
     hasDescription: Boolean(desc && desc.trim().length > 0),
     hasCanonical: Boolean(canonical),
-    jsonLdTypes: jsonLd.map((o) => o['@type']).filter(Boolean).flat(),
+    jsonLdTypes: typesOf(jsonLd),
+    // 그 페이지가 무엇인지 말해 주는 타입만. WebSite 만 깔린 페이지는 빈 배열이 된다.
+    contentTypes: typesOf(jsonLd).filter((x) => !SITE_LEVEL_TYPES.has(x)),
     hasJsonLd: jsonLd.length > 0,
     hasDateModified: jsonLd.some((o) => deepHas(o, 'dateModified')),
     assets: renderAssetPaths(html, url),
+    alt: altStatus(html),
+    insecure: insecureRefs(html, url),
     // 없는 상품·호를 요청해도 200 을 주면서 title 에 undefined 가 박히는 패턴.
     softNotFound: /undefined/i.test(title),
   };
@@ -563,6 +662,13 @@ function inspect(html, url) {
 
 const round = (n) => Math.round(n * 10) / 10;
 const share = (hit, total) => (total > 0 ? hit / total : 0);
+/** 오름차순 정렬 후 선형보간 없이 가장 가까운 순위값을 쓴다. 표본이 작아서다. */
+const quantile = (nums, q) => {
+  if (nums.length === 0) return 0;
+  const s = [...nums].sort((a, b) => a - b);
+  return s[Math.min(s.length - 1, Math.floor(q * s.length))];
+};
+const kb = (bytes) => Math.round(bytes / 1024);
 
 /**
  * "핵심 상세 수록" 의 분모.
@@ -586,6 +692,51 @@ function daysSince(isoDate) {
 }
 
 // ── main ────────────────────────────────────────────────────────────────────
+
+/**
+ * 경로 유형별 스키마 커버리지.
+ *
+ * 상세 크롤은 detailFromSitemap 에 걸린 URL 만 본다. 그래서 목록형 경로가
+ * 통째로 빠진다 — d라이브러리는 사이트맵 1,721건 중 1,305건이 /dl/magazine/tab
+ * 인데, 이게 'list' 로 분류돼 한 번도 측정되지 않았다. 규모로는 가장 큰 공백이
+ * 숫자에 안 잡히고 있었다.
+ *
+ * 전수는 부담이 크므로 유형마다 소수만 찍어 본다. 유형 안에서 페이지마다
+ * 다르게 마크업돼 있으면 놓칠 수 있고, 그건 표본 조사의 한계로 둔다.
+ */
+async function samplePathGroups(origin, locs, { perGroup = 5, maxGroups = 8 } = {}) {
+  const groups = new Map();
+  for (const loc of locs) {
+    let path;
+    try {
+      path = new URL(loc).pathname;
+    } catch {
+      continue;
+    }
+    const key = path.split('/').slice(0, 4).join('/') || '/';
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(loc);
+  }
+
+  const ranked = [...groups.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, maxGroups);
+  const out = [];
+  for (const [key, urls] of ranked) {
+    const sample = urls.slice(0, perGroup);
+    const types = await mapLimit(sample, 4, async (u) => {
+      const res = await get(u);
+      return res.ok ? typesOf(parseJsonLd(res.body)) : null;
+    });
+    const read = types.filter(Boolean);
+    out.push({
+      path: key,
+      total: urls.length,
+      sampled: read.length,
+      withContent: read.filter((ts) => ts.some((x) => !SITE_LEVEL_TYPES.has(x))).length,
+      types: [...new Set(read.flat())].slice(0, 6),
+    });
+  }
+  return out;
+}
 
 async function auditService(svc, query) {
   console.error(`\n── ${svc.name}`);
@@ -652,7 +803,7 @@ async function auditService(svc, query) {
   const results = await mapLimit(detailUrls, CONCURRENCY, async (url) => {
     const res = await get(url);
     if (!res.ok) return { url, ok: false, status: res.status };
-    return { url, ok: true, status: res.status, ...inspect(res.body, url) };
+    return { url, ok: true, status: res.status, bytes: res.bytes, ...inspect(res.body, url) };
   });
 
   const ok = results.filter((r) => r.ok);
@@ -688,16 +839,87 @@ async function auditService(svc, query) {
     descUnique: uniqueness(ok.map((r) => r.description)),
     softNotFound: ok.filter((r) => r.softNotFound).length,
     jsonLdTypes: [...new Set(ok.flatMap((r) => r.jsonLdTypes))].slice(0, 8),
+
+    // 구조화 데이터 커버리지.
+    // jsonLd 는 "스크립트가 있나", contentType 은 "그 페이지를 설명하나" 다.
+    // 둘이 벌어지면 보일러플레이트만 깔린 상태다 — 숫자 하나로는 안 보인다.
+    schema: {
+      contentPages: ok.filter((r) => (r.contentTypes?.length ?? 0) > 0).length,
+      boilerplateOnly: ok.filter(
+        (r) => r.hasJsonLd && (r.contentTypes?.length ?? 0) === 0,
+      ).length,
+      // 타입별로 몇 쪽에 깔려 있나. 합집합만 보면 한 쪽에만 있어도 목록에 뜬다.
+      tally: Object.fromEntries(
+        Object.entries(
+          ok.flatMap((r) => r.jsonLdTypes ?? []).reduce((acc, type) => {
+            acc[type] = (acc[type] ?? 0) + 1;
+            return acc;
+          }, {}),
+        ).sort((a, b) => b[1] - a[1]),
+      ),
+      samples: ok
+        .filter((r) => (r.contentTypes?.length ?? 0) === 0)
+        .slice(0, 5)
+        .map((r) => r.url),
+    },
+
+    // alt 누락 — 이미지 단위와 페이지 단위를 함께 둔다. "몇 장" 과 "몇 쪽" 은
+    // 고치는 비용이 다르다. 한 쪽에 몰려 있으면 템플릿 한 곳만 고치면 된다.
+    alt: {
+      images: ok.reduce((n, r) => n + (r.alt?.total ?? 0), 0),
+      missing: ok.reduce((n, r) => n + (r.alt?.missing ?? 0), 0),
+      decorative: ok.reduce((n, r) => n + (r.alt?.empty ?? 0), 0),
+      pages: ok.filter((r) => (r.alt?.missing ?? 0) > 0).length,
+      samples: ok.filter((r) => (r.alt?.missing ?? 0) > 0).slice(0, 5).map((r) => r.url),
+    },
+
+    // 혼합 콘텐츠
+    insecure: {
+      linkPages: ok.filter((r) => (r.insecure?.links.length ?? 0) > 0).length,
+      assetPages: ok.filter((r) => (r.insecure?.assets.length ?? 0) > 0).length,
+      samples: [...new Set(ok.flatMap((r) => [...(r.insecure?.links ?? []), ...(r.insecure?.assets ?? [])]))].slice(0, 5),
+    },
+
+    // 페이지 무게 — HTML 본문만이다. 이미지·JS 는 포함하지 않으므로 외부
+    // 진단 도구의 "페이지 크기" 와 직접 비교하면 안 된다.
+    html: {
+      medianKb: kb(quantile(ok.map((r) => r.bytes ?? 0), 0.5)),
+      p90Kb: kb(quantile(ok.map((r) => r.bytes ?? 0), 0.9)),
+      maxKb: kb(Math.max(0, ...ok.map((r) => r.bytes ?? 0))),
+      over500: ok.filter((r) => (r.bytes ?? 0) > 500 * 1024).length,
+      over1m: ok.filter((r) => (r.bytes ?? 0) > 1024 * 1024).length,
+      heaviest: [...ok].sort((a, b) => (b.bytes ?? 0) - (a.bytes ?? 0)).slice(0, 3)
+        .map((r) => ({ url: r.url, kb: kb(r.bytes ?? 0) })),
+    },
   };
   console.error(
     `    h1 ${pctLabel(detail.h1, ok.length)} · JSON-LD ${pctLabel(detail.jsonLd, ok.length)} · canonical ${pctLabel(detail.canonical, ok.length)} · desc ${pctLabel(detail.description, ok.length)}` +
       ` · 고유 title ${pctLabel(detail.titleUnique.unique, ok.length)} · 고유 desc ${pctLabel(detail.descUnique.unique, ok.length)}` +
       `${detail.softNotFound ? ` · soft-404 ${detail.softNotFound}건` : ''}`,
   );
+  console.error(
+    `    alt 누락 ${detail.alt.missing}장 / ${detail.alt.images}장 (${detail.alt.pages}쪽)` +
+      ` · 혼합 콘텐츠 링크 ${detail.insecure.linkPages}쪽 · 리소스 ${detail.insecure.assetPages}쪽` +
+      ` · HTML 중앙값 ${detail.html.medianKb}KB / p90 ${detail.html.p90Kb}KB / 최대 ${detail.html.maxKb}KB`,
+  );
+  console.error(
+    `    스키마 콘텐츠 타입 ${pctLabel(detail.schema.contentPages, ok.length)}` +
+      `${detail.schema.boilerplateOnly ? ` · 보일러플레이트만 ${detail.schema.boilerplateOnly}쪽` : ''}` +
+      ` · ${Object.entries(detail.schema.tally).map(([k, v]) => `${k} ${v}`).join(' · ') || '타입 없음'}`,
+  );
+
+  // 5. 경로 유형별 스키마 커버리지 — 상세 크롤이 닿지 않는 목록형까지 본다.
+  const pathGroups = await samplePathGroups(svc.origin, sm.urls);
+  for (const g of pathGroups) {
+    if (g.sampled > 0 && g.withContent === 0) {
+      console.error(`  ! ${g.path} ${g.total}건 — 콘텐츠 타입 없음 (표본 ${g.sampled}쪽 · ${g.types.join('·') || '타입 없음'})`);
+    }
+  }
 
   return {
     robots,
     renderAssets,
+    pathGroups,
     sitemap: {
       ok: sm.ok,
       status: sm.status,
