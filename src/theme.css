@@ -645,3 +645,13 @@ pre.raw {
 .hero-ctrl { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-bottom: var(--s-3); }
 .hero-chart { padding-top: var(--s-3); }
 .hero-note { margin-top: var(--s-3); }
+
+/* 조치 탭 — 검색어 근거. 지표를 오른쪽에 붙여 눈이 한 줄에서 끝나게 한다. */
+.act-queries { margin: var(--s-2) 0 0; padding: 0; list-style: none; font-size: var(--t-sm); }
+.act-queries li {
+  display: flex; justify-content: space-between; gap: var(--s-2);
+  padding: 3px 0; border-bottom: 1px solid var(--line);
+}
+.act-queries li:last-child { border-bottom: 0; }
+.act-q { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.act-qn { color: var(--muted); font-size: var(--t-xs); white-space: nowrap; font-variant-numeric: tabular-nums; }

@@ -21,6 +21,11 @@ export const OWNERS = {
   admin: { key: 'admin', label: '어드민·운영', hint: '등록·입력 데이터' },
   infra: { key: 'infra', label: '인프라·권한', hint: '배포·도메인 권한' },
   decide: { key: 'decide', label: '확인 필요', hint: '의도한 설정인지 확인' },
+  marketing: {
+    key: 'marketing',
+    label: '콘텐츠·마케팅',
+    hint: '검색 결과에 보이는 제목·요약 문구',
+  },
 };
 
 /** 급한 순. 같은 급이면 규모가 큰 것이 위로 온다. */
@@ -290,11 +295,57 @@ function fromRobots(readiness) {
   return out;
 }
 
-export function buildActions(readiness) {
-  if (!readiness) return [];
+/**
+ * 순위는 들어 있는데 눌리지 않는 검색어.
+ *
+ * 기술 점검만으로는 안 나오는 항목이다. 색인도 되고 순위도 괜찮은데 **검색 결과에
+ * 뜬 제목·요약이 사람을 끌지 못하는** 경우라, 고치는 것은 코드가 아니라 문구다.
+ *
+ * 다른 할 일과 성격이 다르다 — 나머지는 "없는 것을 채우는" 일이고 이것은 "있는
+ * 것을 바꾸는" 일이다. 그래서 주체를 콘텐츠·마케팅으로 따로 둔다.
+ *
+ * 기준: 순위 10위 안, 노출 200회 이상, CTR 1% 미만. 노출 하한을 두는 이유는
+ * 적게 노출된 검색어의 CTR 은 흔들림이 커서 판단 근거가 못 되기 때문이다.
+ */
+function fromQueries(gsc) {
+  if (!gsc?.services) return [];
+  const out = [];
+  for (const s of SERVICES) {
+    const pool = gsc.services[s.key]?.web?.queries?.topByImpressions ?? [];
+    const hit = pool
+      .filter((q) => q.position <= 10 && q.impressions >= 200 && q.ctr < 0.01)
+      .sort((a, b) => b.impressions - a.impressions);
+    if (hit.length === 0) continue;
+
+    const lost = hit.reduce((n, q) => n + q.impressions, 0);
+    out.push({
+      id: `${s.key}-ctr`,
+      service: s.key,
+      serviceName: s.name,
+      title: '순위는 좋은데 눌리지 않는 검색어',
+      owner: OWNERS.marketing,
+      level: hit.length >= 20 ? LEVELS.high : LEVELS.mid,
+      evidence: `${hit.length}개 검색어 · 노출 ${lost.toLocaleString('ko-KR')}회에 클릭 거의 없음`,
+      detail:
+        '10위 안에 들어 있는데 클릭률이 1% 미만입니다. 색인과 순위는 문제가 없고, 검색 결과에 뜨는 제목·요약이 검색 의도와 맞지 않는 경우입니다. 문구만 바꿔도 바로 반영됩니다.',
+      size: hit.length,
+      queries: hit.slice(0, 5).map((q) => ({
+        key: q.key,
+        impressions: q.impressions,
+        ctr: q.ctr,
+        position: q.position,
+      })),
+    });
+  }
+  return out;
+}
+
+export function buildActions(readiness, gsc) {
+  if (!readiness && !gsc) return [];
   const items = [
-    ...SERVICES.flatMap((s) => forService(s.key, readiness.measurements?.[s.key])),
-    ...fromRobots(readiness),
+    ...SERVICES.flatMap((s) => forService(s.key, readiness?.measurements?.[s.key])),
+    ...(readiness ? fromRobots(readiness) : []),
+    ...fromQueries(gsc),
   ];
   return items.sort(
     (a, b) => a.level.rank - b.level.rank || (b.size ?? 0) - (a.size ?? 0),

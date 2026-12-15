@@ -21,6 +21,7 @@ const OWNER_HEX = {
   admin: '#eb6834',
   infra: '#8a5cf6',
   decide: '#8a879f',
+  marketing: '#1baf7a',
 };
 
 function Item({ a }) {
@@ -41,6 +42,23 @@ function Item({ a }) {
       {open && (
         <>
           <p className="act-detail">{a.detail}</p>
+          {/*
+            검색어는 주소가 아니라 지표를 함께 봐야 판단이 선다 — 순위가 몇 위인데
+            얼마나 안 눌리는지가 같이 보여야 "제목을 고칠 값어치가 있나" 를 가린다.
+          */}
+          {a.queries?.length > 0 && (
+            <ul className="act-queries">
+              {a.queries.map((q) => (
+                <li key={q.key}>
+                  <span className="act-q">{q.key}</span>
+                  <span className="act-qn">
+                    노출 {q.impressions.toLocaleString('ko-KR')} · 순위{' '}
+                    {q.position.toFixed(1)} · CTR {(q.ctr * 100).toFixed(2)}%
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
           {a.samples?.length > 0 && (
             <ul className="act-samples">
               {a.samples.slice(0, 3).map((s) => (
@@ -59,8 +77,8 @@ function Item({ a }) {
   );
 }
 
-export function ActionsSection({ readiness }) {
-  const all = useMemo(() => buildActions(readiness), [readiness]);
+export function ActionsSection({ readiness, gsc }) {
+  const all = useMemo(() => buildActions(readiness, gsc), [readiness, gsc]);
   const [owner, setOwner] = useState('all');
   const [service, setService] = useState('all');
 
@@ -74,7 +92,7 @@ export function ActionsSection({ readiness }) {
   const countBy = (key) => all.filter((a) => a.owner.key === key).length;
   const high = all.filter((a) => a.level.key === LEVELS.high.key).length;
 
-  if (!readiness) return null;
+  if (!readiness && !gsc) return null;
 
   return (
     <section>
@@ -83,7 +101,7 @@ export function ActionsSection({ readiness }) {
         <h2>조치</h2>
       </div>
       <p className="sec-note">
-        {readiness.measuredAt} 측정값에서 그대로 뽑은 할 일입니다. 미리 적어 둔 목록이
+        {readiness?.measuredAt ?? gsc?.dataThrough} 측정값에서 그대로 뽑은 할 일입니다. 미리 적어 둔 목록이
         아니라 그 주 수치가 조건을 넘을 때만 나타나고, 고치면 다음 수집에서 사라집니다.{' '}
         <b>조치 주체로 묶었습니다</b> — 같은 「대체 텍스트 누락」이라도 서버가 그린
         이미지는 레포 코드가, 어드민이 입력한 본문은 등록 담당이 고칩니다.

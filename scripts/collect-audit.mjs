@@ -617,14 +617,33 @@ function altStatus(html) {
   const server = count(dom);
 
   /*
+   * 페이로드에는 같은 본문이 여러 번 실린다(서버 렌더분과 수화용 데이터).
+   * 태그를 그대로 세면 한 장이 두세 번 잡혀 분모가 부푼다 — 실측 204장이
+   * 440장으로 집계됐다. 주소가 같으면 같은 이미지로 보고 한 번만 센다.
+   */
+  const countUnique = (source) => {
+    const seen = new Map();
+    for (const tag of source.matchAll(/<img\b[^>]*?>/gi)) {
+      const src = tag[0].match(/src\s*=\s*"([^"]+)"/)?.[1];
+      if (!src || seen.has(src)) continue;
+      seen.set(src, tag[0]);
+    }
+    const tags = [...seen.values()];
+    return {
+      total: tags.length,
+      missing: tags.filter((tag) => !/\balt\s*=/i.test(tag)).length,
+      empty: tags.filter((tag) => /\balt\s*=\s*(["'])\s*\1/i.test(tag)).length,
+    };
+  };
+
+  /*
    * 직렬화된 페이로드 안의 이미지 — 브라우저가 나중에 그리는 본문이다.
    * 이스케이프된 형태(`\u003cimg`, `\"<img`)로만 들어 있어 DOM 과 구분된다.
    * 구글봇은 자바스크립트를 실행하므로 이 이미지들도 본다. 측정에서 빠지면
    * "문제 없음" 으로 보이지만 실제로는 색인되는 이미지다.
    */
   const scripts = html.match(/<script\b[\s\S]*?<\/script>/gi)?.join('') ?? '';
-  const decoded = scripts.replace(/\\u003c/gi, '<').replace(/\\"/g, '"');
-  const client = count(decoded);
+  const client = countUnique(decodePayload(scripts));
 
   return {
     // 기존 소비처가 쓰던 합계. 의미가 바뀌지 않도록 둘을 더한 값으로 둔다.
@@ -634,6 +653,31 @@ function altStatus(html) {
     server,
     client,
   };
+}
+
+/**
+ * 직렬화된 페이로드에서 HTML 을 꺼낸다.
+ *
+ * 한 번만 풀면 모자란다. 프레임워크가 HTML 을 JS 문자열에 담고, 그 문자열이
+ * 다시 다른 문자열에 담기면서 `\u003c` 가 `\\u003c` 로 겹쳐 들어간다.
+ * 한 번만 풀면 `<img ...>` 의 닫는 꺾쇠가 안 풀려 태그 경계가 어긋나고,
+ * **여러 태그가 하나로 뭉쳐 세어진다** — 실측에서 169장이 129장으로 집계됐다.
+ * 더 이상 바뀌지 않을 때까지 반복해 푼다.
+ */
+function decodePayload(scripts) {
+  let out = scripts;
+  for (let i = 0; i < 4; i += 1) {
+    const before = out;
+    out = out
+      .replace(/\\\\u003c/gi, '<')
+      .replace(/\\\\u003e/gi, '>')
+      .replace(/\\\\"/g, '"')
+      .replace(/\\u003c/gi, '<')
+      .replace(/\\u003e/gi, '>')
+      .replace(/\\"/g, '"');
+    if (out === before) break;
+  }
+  return out;
 }
 
 /**

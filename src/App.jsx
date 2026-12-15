@@ -526,8 +526,8 @@ export default function App() {
           ))}
 
         {tab === 'actions' &&
-          (readiness ? (
-            <ActionsSection readiness={readiness} />
+          (readiness || gsc ? (
+            <ActionsSection readiness={readiness} gsc={gsc} />
           ) : (
             <p className="p-note">측정 데이터를 불러오지 못했습니다.</p>
           ))}
