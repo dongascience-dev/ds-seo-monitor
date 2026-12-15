@@ -256,6 +256,7 @@ h3 { font-size: var(--t-lg); font-weight: 900; margin: 0; }
 .pill.crit { background: var(--crit-bg); color: var(--crit); }
 .pill.info { background: var(--info-bg); color: var(--info); }
 .pill.pending { background: var(--pending-bg); color: var(--pending); }
+.pill.muted { background: var(--info-bg); color: var(--muted); }
 :root[data-theme='dark'] .pill.warn { color: var(--warn); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .pill.warn { color: var(--warn); }
@@ -589,3 +590,58 @@ pre.raw {
   color: var(--ink-2); white-space: pre-wrap; word-break: break-all;
   max-height: 320px; overflow: auto;
 }
+
+/* ── 조치 탭 ────────────────────────────────────────────────────────────────
+ * 카드 하나가 할 일 하나다. 급한 정도(pill)와 어느 서비스인지를 제목보다
+ * 위에 둔다 — 목록을 훑을 때 먼저 걸러지는 것이 그 둘이기 때문이다.
+ * 근거 수치는 늘 보이고, 긴 설명은 접어 둔다. 20건을 펼쳐 놓으면 아무도
+ * 끝까지 읽지 않는다.
+ */
+.act-filters { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-bottom: var(--s-4); }
+.act-top { display: flex; align-items: center; gap: var(--s-2); margin-top: var(--s-1); }
+.act-svc { font-size: var(--t-sm); font-weight: 600; }
+.card h3 + .act-evi { margin-top: 2px; }
+.act-evi {
+  margin: 0; font-size: var(--t-md); color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.act-more {
+  margin-top: var(--s-2); padding: 0; border: 0; background: none;
+  color: var(--accent); font: inherit; font-size: var(--t-sm); cursor: pointer;
+}
+.act-more:hover { text-decoration: underline; }
+.act-detail {
+  margin: var(--s-2) 0 0; font-size: var(--t-sm); color: var(--ink-2);
+  line-height: 1.6;
+}
+.act-samples { margin: var(--s-2) 0 0; padding-left: 1.1em; font-size: var(--t-sm); }
+.act-samples li { margin-bottom: 2px; word-break: break-all; }
+.act-raw { margin-left: var(--s-2); color: var(--muted); font-size: var(--t-xs); }
+.act-foot { margin-top: var(--s-5); }
+
+/* ── 전체 탭 히어로 추세 ────────────────────────────────────────────────────
+ * 첫 질문은 늘 "좋아지고 있나" 다. 그 답을 스크롤 없이 준다.
+ * 수치 줄이 먼저, 차트가 뒤. 수치만 보고 나가는 사람이 더 많다.
+ */
+.hero { margin-bottom: var(--s-6); }
+.hero-kpis {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--s-3); margin-bottom: var(--s-3);
+}
+.hero-kpi {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: var(--s-3); border: 1px solid var(--line); border-radius: var(--r-2);
+  background: var(--surface);
+}
+.hero-kpi-label {
+  display: flex; align-items: center; gap: 6px;
+  font-size: var(--t-sm); color: var(--ink-2);
+}
+.hero-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.hero-kpi-value { font-size: 1.6rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.hero-kpi-delta { font-size: var(--t-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+.hero-kpi-delta.up { color: var(--good); }
+.hero-kpi-delta.down { color: var(--crit); }
+.hero-ctrl { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-bottom: var(--s-3); }
+.hero-chart { padding-top: var(--s-3); }
+.hero-note { margin-top: var(--s-3); }

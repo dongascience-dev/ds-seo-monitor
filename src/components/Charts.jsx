@@ -118,7 +118,7 @@ export const tooltipProps = (t, cursor = 'band') => ({
  */
 export const TICK_PX = 11;
 
-const axisProps = (t) => ({
+export const axisProps = (t) => ({
   stroke: t.axis,
   tick: { fill: t.axis, fontSize: TICK_PX },
   tickLine: false,

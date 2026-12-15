@@ -114,6 +114,8 @@ const SERVICES = [
  */
 const ROBOTS_ONLY = [
   { key: 'jisatam', name: '지구사랑탐사대', origin: 'https://jisatam.dongascience.com' },
+  // 아동 실명·얼굴이 노출된 경로가 있어 robots 상태를 계속 본다 (#14269).
+  { key: 'popcorn', name: '팝콘플래닛', origin: 'https://www.popcornplanet.co.kr' },
 ];
 
 /**
@@ -201,6 +203,11 @@ const BOT_GROUPS = [
       },
       { ua: 'CCBot', role: 'Common Crawl 공개 말뭉치' },
       { ua: 'Bytespider', role: '바이트댄스 학습' },
+      /*
+       * 닷컴 robots.txt 가 이름을 적어 막고 있는데 목록에 없었다.
+       * 막기로 한 봇이 집계에서 빠지면 "우리가 정한 것이 지켜지나" 를 볼 수 없다.
+       */
+      { ua: 'Amazonbot', role: '아마존(알렉사) 학습' },
     ],
   },
   {
@@ -244,11 +251,13 @@ async function get(url) {
       status: res.status,
       redirected: res.redirected,
       body,
+      // `X-Robots-Tag` 는 meta 와 같은 지시를 헤더로 준다. 본문만 보면 놓친다.
+      headers: { 'x-robots-tag': res.headers.get('x-robots-tag') ?? undefined },
       // 전송 크기가 아니라 본문 바이트다. gzip 해제 후 값이라 체감 용량보다 크다.
       bytes: Buffer.byteLength(body),
     };
   } catch (error) {
-    return { ok: false, status: 0, body: '', bytes: 0, error: String(error) };
+    return { ok: false, status: 0, body: '', bytes: 0, headers: {}, error: String(error) };
   } finally {
     clearTimeout(timer);
   }
@@ -582,12 +591,48 @@ function renderAssetPaths(html, baseUrl) {
  * alt 가 아예 없는 것과 alt="" 는 구분한다. 빈 alt 는 장식용 이미지의 올바른
  * 표기라 결함이 아니다. 결함으로 세는 것은 속성 자체가 없는 경우뿐이다.
  */
+/**
+ * 대체 텍스트 현황. **누가 그 이미지를 넣었는지로 나눈다.**
+ *
+ * 숫자 하나로 합치면 조치 주체를 못 고른다. 서버가 그린 이미지의 `alt` 는
+ * 레포 코드가 정하지만, 상세 본문처럼 **어드민이 입력한 HTML** 안의 이미지는
+ * 프론트에서 고칠 수 없다 — 등록 담당이 채워야 한다. DS스토어 실측에서 서버
+ * 렌더분은 누락 0건인데 어드민 본문은 212건 중 208건이 누락이었다. 합쳐 놓으면
+ * "프론트가 안 고쳤다" 로 잘못 읽힌다.
+ *
+ * `<script>` 를 먼저 걷어낸다. 프레임워크가 직렬화한 데이터에도 `<img` 문자열이
+ * 섞여 있어, 걷어내지 않으면 화면에 없는 이미지까지 세어 분모가 부푼다.
+ */
 function altStatus(html) {
-  const tags = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
+  const dom = html.replace(/<script\b[\s\S]*?<\/script>/gi, '');
+  const count = (source) => {
+    const tags = [...source.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
+    return {
+      total: tags.length,
+      missing: tags.filter((tag) => !/\balt\s*=/i.test(tag)).length,
+      empty: tags.filter((tag) => /\balt\s*=\s*(["'])\s*\1/i.test(tag)).length,
+    };
+  };
+
+  const server = count(dom);
+
+  /*
+   * 직렬화된 페이로드 안의 이미지 — 브라우저가 나중에 그리는 본문이다.
+   * 이스케이프된 형태(`\u003cimg`, `\"<img`)로만 들어 있어 DOM 과 구분된다.
+   * 구글봇은 자바스크립트를 실행하므로 이 이미지들도 본다. 측정에서 빠지면
+   * "문제 없음" 으로 보이지만 실제로는 색인되는 이미지다.
+   */
+  const scripts = html.match(/<script\b[\s\S]*?<\/script>/gi)?.join('') ?? '';
+  const decoded = scripts.replace(/\\u003c/gi, '<').replace(/\\"/g, '"');
+  const client = count(decoded);
+
   return {
-    total: tags.length,
-    missing: tags.filter((tag) => !/\balt\s*=/i.test(tag)).length,
-    empty: tags.filter((tag) => /\balt\s*=\s*(["'])\s*\1/i.test(tag)).length,
+    // 기존 소비처가 쓰던 합계. 의미가 바뀌지 않도록 둘을 더한 값으로 둔다.
+    total: server.total + client.total,
+    missing: server.missing + client.missing,
+    empty: server.empty + client.empty,
+    server,
+    client,
   };
 }
 
@@ -627,7 +672,111 @@ function insecureRefs(html, url) {
   return { links: [...new Set(links)], assets: [...new Set(assets)] };
 }
 
-function inspect(html, url) {
+/**
+ * 색인 거부 지시를 읽는다. `robots.txt` 와는 전혀 다른 장치다.
+ *
+ * `Disallow` 는 **수집을 막고**, `noindex` 는 **수집은 허용하되 색인만 막는다**.
+ * 둘을 같이 걸면 봇이 페이지를 못 읽어 `noindex` 자체를 보지 못하므로
+ * 이미 잡힌 색인이 그대로 남는다. 그래서 두 값을 한 화면에서 같이 봐야 한다.
+ *
+ * `content` 는 쉼표로 여러 지시를 담고(`index, follow, max-image-preview:large`),
+ * 봇 이름을 붙인 변종(`<meta name="googlebot" content="noindex">`)도 유효하다.
+ * HTTP 헤더 `X-Robots-Tag` 로도 같은 지시를 줄 수 있어 함께 본다.
+ */
+function indexDirectives(html, headers) {
+  const found = [];
+  for (const m of html.matchAll(
+    /<meta\b[^>]*name=["'](robots|googlebot|bingbot)["'][^>]*content=["']([^"']*)["']/gi,
+  )) {
+    found.push(m[2]);
+  }
+  // 속성 순서가 뒤바뀐 경우(content 가 name 보다 앞) 도 흔하다.
+  for (const m of html.matchAll(
+    /<meta\b[^>]*content=["']([^"']*)["'][^>]*name=["'](robots|googlebot|bingbot)["']/gi,
+  )) {
+    found.push(m[1]);
+  }
+  const header = headers?.['x-robots-tag'];
+  if (header) found.push(header);
+
+  const all = found.join(',').toLowerCase();
+  return {
+    // 지시가 하나도 없으면 기본값(색인 허용)이다. 「없음」과 「index 명시」를 구분한다.
+    declared: found.length > 0,
+    noindex: /\bnoindex\b/.test(all) || /\bnone\b/.test(all),
+    nofollow: /\bnofollow\b/.test(all) || /\bnone\b/.test(all),
+    raw: found.join(' · ').slice(0, 200),
+  };
+}
+
+/**
+ * 전체에서 고르게 표본을 뽑는다.
+ *
+ * 예전에는 `slice(0, MAX_PAGES)` 로 **앞에서 잘랐다.** 사이트맵은 대개 등록순이라
+ * 그러면 표본이 **오래된 콘텐츠에만 몰린다.** DS스토어 상품 4,244건 중 앞 150건은
+ * 전부 초기 등록분이어서, 최근 개선이 반영된 페이지가 한 건도 안 들어갔다.
+ *
+ * URL 해시로 정렬해 앞에서 끊는다. 위치와 무관하게 흩어지고, 같은 URL 은 늘 같은
+ * 자리에 와서 **재현된다.** 목록이 조금 늘어도 표본 대부분이 유지되므로 추세가
+ * 끊기지 않는다 — 무작위로 뽑으면 매주 다른 표본이라 점수 변화를 읽을 수 없다.
+ */
+function pickSample(urls, max) {
+  if (urls.length <= max) return urls;
+
+  /*
+   * 목록을 `max` 개의 연속 구간으로 자르고 구간마다 한 건씩 고른다.
+   *
+   * 해시로 정렬해 앞에서 끊는 방법을 먼저 썼는데, 그러면 **뭉친다.**
+   * DS스토어 상품번호처럼 연속된 숫자가 섞인 목록은 해시값끼리 상관이 생겨
+   * 특정 구간에만 몰렸다 — 4,244건을 10등분했을 때 한 칸에 44건, 세 칸은 0건이
+   * 나왔다. 구간을 먼저 나누면 **위치 분포가 설계상 고르게 보장된다.**
+   *
+   * 구간 안에서 누구를 고를지는 해시로 정한다. 늘 첫 번째를 고르면 등록
+   * 순서의 규칙성(같은 날 올린 묶음 등)을 그대로 타게 된다.
+   *
+   * **값은 치른다.** 목록 길이가 바뀌면 구간 경계가 밀려 표본의 30~40%가
+   * 교체된다(해시 잔여류로 버킷을 잡으면 99% 유지되지만, 연속 숫자 ID 에서
+   * 다시 뭉친다 — 4,244건 10등분에 43/0/0/40 이 나왔다). 표본이 좀 바뀌어도
+   * **비율 지표는 흔들리지 않는다.** 150건에서 재는 충족률의 표본 오차가
+   * 그보다 크다. 반대로 편향은 아무리 표본이 안정적이어도 영영 안 사라진다.
+   * 그래서 연속성보다 **고른 표집**을 택한다.
+   */
+  const out = [];
+  const seen = new Set();
+  for (let i = 0; i < max; i += 1) {
+    const from = Math.floor((i * urls.length) / max);
+    const to = Math.floor(((i + 1) * urls.length) / max);
+    const bucket = urls.slice(from, Math.max(to, from + 1));
+    let best = bucket[0];
+    let bestH = fnv1a(best);
+    for (const url of bucket) {
+      const h = fnv1a(url);
+      if (h < bestH) {
+        best = url;
+        bestH = h;
+      }
+    }
+    if (!seen.has(best)) {
+      seen.add(best);
+      out.push(best);
+    }
+  }
+  return out;
+}
+
+/** 짧고 균일하게 흩어지면 충분하다. 암호학적 성질은 필요 없다. */
+function fnv1a(str) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i += 1) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h;
+}
+
+const nfmt = (n) => n.toLocaleString('ko-KR');
+
+function inspect(html, url, headers) {
   const title = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '').trim();
   const desc = html.match(
     /<meta[^>]+name=["']description["'][^>]+content=["']([\s\S]*?)["']/i,
@@ -639,6 +788,15 @@ function inspect(html, url) {
 
   return {
     h1: (html.match(/<h1[\s>]/gi) ?? []).length,
+    /*
+     * h2·h3 도 같이 센다. `h1 0` 만 보면 "h1 만 빠졌다" 인지 "제목 태그를
+     * 아예 안 쓴다" 인지 갈리지 않는다. 둘은 조치가 다르다 — 앞은 기존 제목의
+     * 태그를 바꾸는 일이고, 뒤는 문서 구조를 새로 잡는 일이다.
+     */
+    headings: {
+      h2: (html.match(/<h2[\s>]/gi) ?? []).length,
+      h3: (html.match(/<h3[\s>]/gi) ?? []).length,
+    },
     // 고유성을 재려면 원문이 필요하다. 길면 앞부분만으로 충분히 갈린다.
     title: title.slice(0, 300),
     description: (desc ?? '').trim().slice(0, 300),
@@ -653,6 +811,7 @@ function inspect(html, url) {
     assets: renderAssetPaths(html, url),
     alt: altStatus(html),
     insecure: insecureRefs(html, url),
+    index: indexDirectives(html, headers),
     // 없는 상품·호를 요청해도 200 을 주면서 title 에 undefined 가 박히는 패턴.
     softNotFound: /undefined/i.test(title),
   };
@@ -797,13 +956,24 @@ async function auditService(svc, query) {
       detailSource = before > 0 ? '사이트맵 + GSC 노출' : 'GSC 노출';
     }
   }
-  detailUrls = detailUrls.slice(0, MAX_PAGES);
+  const population = detailUrls.length;
+  detailUrls = pickSample(detailUrls, MAX_PAGES);
 
-  console.error(`  상세 ${detailUrls.length}건 크롤 (${detailSource})…`);
+  console.error(
+    `  상세 ${detailUrls.length}건 크롤 (${detailSource}${
+      population > detailUrls.length ? ` · 전체 ${nfmt(population)}건에서 표집` : ''
+    })…`,
+  );
   const results = await mapLimit(detailUrls, CONCURRENCY, async (url) => {
     const res = await get(url);
     if (!res.ok) return { url, ok: false, status: res.status };
-    return { url, ok: true, status: res.status, bytes: res.bytes, ...inspect(res.body, url) };
+    return {
+      url,
+      ok: true,
+      status: res.status,
+      bytes: res.bytes,
+      ...inspect(res.body, url, res.headers),
+    };
   });
 
   const ok = results.filter((r) => r.ok);
@@ -840,6 +1010,44 @@ async function auditService(svc, query) {
     softNotFound: ok.filter((r) => r.softNotFound).length,
     jsonLdTypes: [...new Set(ok.flatMap((r) => r.jsonLdTypes))].slice(0, 8),
 
+    /*
+     * 표본이 아니라 **모집단** 크기. 150 이라는 분모만 보이면 "150건짜리
+     * 서비스" 로 읽힌다. DS스토어는 4,244건에서 150건을 뽑은 것이다.
+     */
+    population,
+
+    /*
+     * 제목 태그 전반. `h1` 이 0 일 때 h2·h3 가 있으면 "h1 만 빠진 것",
+     * 셋 다 0 이면 "제목 태그를 아예 쓰지 않는 것" 이다. 조치가 다르다.
+     */
+    headings: {
+      h2: ok.filter((r) => (r.headings?.h2 ?? 0) > 0).length,
+      h3: ok.filter((r) => (r.headings?.h3 ?? 0) > 0).length,
+      none: ok.filter(
+        (r) =>
+          (r.h1 ?? 0) === 0 &&
+          (r.headings?.h2 ?? 0) === 0 &&
+          (r.headings?.h3 ?? 0) === 0,
+      ).length,
+    },
+
+    /*
+     * 색인 거부 지시. `robots.txt` 차단과 같이 보려고 둔다.
+     *
+     * 분모는 크롤에 성공한 상세 페이지다. `noindex` 가 많다고 나쁜 것이 아니다 —
+     * 의도한 설정일 수 있다. 다만 **의도한 값인지 확인할 근거**가 있어야 한다.
+     * `declared` 가 0 이면 지시 자체가 없다는 뜻이고, 기본값(색인 허용)으로 동작한다.
+     */
+    index: {
+      declared: ok.filter((r) => r.index?.declared).length,
+      noindex: ok.filter((r) => r.index?.noindex).length,
+      nofollow: ok.filter((r) => r.index?.nofollow).length,
+      samples: ok
+        .filter((r) => r.index?.noindex)
+        .slice(0, 5)
+        .map((r) => ({ url: r.url, raw: r.index.raw })),
+    },
+
     // 구조화 데이터 커버리지.
     // jsonLd 는 "스크립트가 있나", contentType 은 "그 페이지를 설명하나" 다.
     // 둘이 벌어지면 보일러플레이트만 깔린 상태다 — 숫자 하나로는 안 보인다.
@@ -871,6 +1079,21 @@ async function auditService(svc, query) {
       decorative: ok.reduce((n, r) => n + (r.alt?.empty ?? 0), 0),
       pages: ok.filter((r) => (r.alt?.missing ?? 0) > 0).length,
       samples: ok.filter((r) => (r.alt?.missing ?? 0) > 0).slice(0, 5).map((r) => r.url),
+
+      /*
+       * 조치 주체별. `server` 는 레포 코드가 고치고, `client` 는 어드민 입력분이라
+       * 등록 담당이 채워야 한다. 둘을 합친 숫자만 보면 할 일을 누구에게 줄지 모른다.
+       */
+      server: {
+        images: ok.reduce((n, r) => n + (r.alt?.server?.total ?? 0), 0),
+        missing: ok.reduce((n, r) => n + (r.alt?.server?.missing ?? 0), 0),
+        decorative: ok.reduce((n, r) => n + (r.alt?.server?.empty ?? 0), 0),
+      },
+      client: {
+        images: ok.reduce((n, r) => n + (r.alt?.client?.total ?? 0), 0),
+        missing: ok.reduce((n, r) => n + (r.alt?.client?.missing ?? 0), 0),
+        decorative: ok.reduce((n, r) => n + (r.alt?.client?.empty ?? 0), 0),
+      },
     },
 
     // 혼합 콘텐츠

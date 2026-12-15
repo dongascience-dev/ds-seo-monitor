@@ -8,6 +8,8 @@ import {
   SurfaceBlock,
 } from './components/Sections.jsx';
 import { RobotsSection } from './components/Robots.jsx';
+import { ActionsSection } from './components/Actions.jsx';
+import { HeroTrend } from './components/Hero.jsx';
 import { Why } from './components/Why.jsx';
 import { AiSection, CountrySection } from './components/Ga4.jsx';
 import { Summary } from './components/Summary.jsx';
@@ -20,13 +22,24 @@ const load = (name) =>
     return r.json();
   });
 
+/*
+ * 탭 순서는 **보는 순서**다.
+ *
+ * 현황 → 할 일 → 근거. 「조치」를 맨 앞 가까이 두는 이유는, 점수를 보고 나면
+ * 다음에 묻는 것이 늘 "그래서 뭘 하면 되나" 이기 때문이다. 예전에는 그 답이
+ * 화면에 없어서 문서를 따로 열어야 했다.
+ *
+ * 서비스별 탭은 뒤로 뺀다. 이 화면의 쓸모는 **서비스를 나란히 놓고 비교하는
+ * 것**이라, 서비스를 먼저 고르게 하면 그 비교가 사라진다.
+ */
 const TABS = [
   { key: 'overview', label: '전체', hint: '요약 · 인사이트' },
+  { key: 'actions', label: '조치', hint: '측정값에서 뽑은 할 일' },
+  { key: 'readiness', label: 'SEO · AEO · GEO', hint: '사이트 점검' },
+  { key: 'robots', label: '봇 접근', hint: 'robots.txt · 색인 거부' },
+  { key: 'traffic', label: '국가별 유입', hint: 'GA4 세션' },
   ...SERVICES.map((s) => ({ key: s.key, label: s.name, hint: '콘텐츠 · 검색어', color: s.hex })),
   { key: 'others', label: '그 외 호스트', hint: '집계 범위 밖' },
-  { key: 'traffic', label: '국가별 유입', hint: 'GA4 세션' },
-  { key: 'robots', label: '봇 접근', hint: 'robots.txt 현황' },
-  { key: 'readiness', label: 'SEO · AEO · GEO', hint: '사이트 점검' },
 ];
 
 const TAB_KEYS = new Set(TABS.map((t) => t.key));
@@ -244,6 +257,8 @@ export default function App() {
           <>
             <Summary gsc={gsc} />
 
+            {history.length > 1 && <HeroTrend history={history} />}
+
             <section>
               <div className="sec-head">
                 <span className="eyebrow">Overview</span>
@@ -335,11 +350,18 @@ export default function App() {
               <>
                 <section>
                   <div className="sec-head">
-                    <span className="eyebrow">Trend</span>
-                    <h2>주간 클릭 추세</h2>
+                    <span className="eyebrow">By service</span>
+                    <h2>서비스별 추세</h2>
                   </div>
                   <p className="sec-note">
-                    {history.length}주 · {fmtDate(history[0].weekStart)} 이후.
+                    {history.length}주 · {fmtDate(history[0].weekStart)} 이후.{' '}
+                    {/*
+                      위 합계 차트와 역할이 다르다. 여기는 세로축을 패널마다 따로 둬서
+                      규모가 다른 서비스의 **모양**을 본다 — 닷컴 Discover 와 DS스토어를
+                      한 축에 올리면 작은 쪽이 바닥에 깔려 보이지 않는다.
+                    */}
+                    규모가 달라 <b>세로축은 패널마다 따로</b>입니다. 크기가 아니라 모양을
+                    보는 차트입니다.
                   </p>
                   <TrendLines history={history} surface="web" metric="clicks" />
                   <div style={{ marginTop: 'var(--s-4)' }}>
@@ -501,6 +523,13 @@ export default function App() {
                 <code>node scripts/collect-ga4.mjs</code> 를 실행한다.
               </p>
             </section>
+          ))}
+
+        {tab === 'actions' &&
+          (readiness ? (
+            <ActionsSection readiness={readiness} />
+          ) : (
+            <p className="p-note">측정 데이터를 불러오지 못했습니다.</p>
           ))}
 
         {tab === 'robots' &&

@@ -236,6 +236,8 @@ export function RobotsSection({ readiness }) {
       origin: origins[s.key] ?? '',
       robots: readiness.measurements[s.key].robots,
       renderAssets: readiness.measurements[s.key].renderAssets,
+      // 색인 거부는 robots.txt 가 아니라 상세 페이지에서 읽는다.
+      detail: readiness.measurements[s.key].detail,
       scored: true,
     })),
     ...(readiness.extraHosts ?? []).map((h) => ({
@@ -246,6 +248,7 @@ export function RobotsSection({ readiness }) {
       origin: h.origin,
       robots: h.robots,
       renderAssets: null,
+      detail: null,
       scored: false,
     })),
   ];
@@ -364,6 +367,86 @@ export function RobotsSection({ readiness }) {
                 </div>
               </div>
             </article>
+          );
+        })}
+      </div>
+
+      <div className="sec-head" style={{ marginTop: 'var(--s-6)' }}>
+        <span className="eyebrow">noindex</span>
+        <h2>색인 거부 — robots.txt 와 다른 장치입니다</h2>
+      </div>
+      <p className="sec-note">
+        <code>Disallow</code> 는 <b>수집을 막고</b>, <code>noindex</code> 는{' '}
+        <b>수집은 허용하되 색인만 막습니다</b>. 둘을 같이 걸면 봇이 페이지를 못 읽어{' '}
+        <code>noindex</code> 자체를 보지 못하고, <b>이미 잡힌 색인이 그대로 남습니다</b>.
+        그래서 둘을 한 화면에서 같이 봅니다. 아래는 상세 페이지를 직접 받아{' '}
+        <code>&lt;meta name="robots"&gt;</code> 와 <code>X-Robots-Tag</code> 헤더를 읽은
+        결과입니다.
+      </p>
+      <div className="grid-3">
+        {entries.map((e) => {
+          const d = e.detail;
+          if (!d || !d.index) {
+            return (
+              <div className="panel" key={e.key}>
+                <div className="panel-head">
+                  <h3 style={{ color: e.hex }}>{e.name}</h3>
+                  <span className="pill muted">측정 없음</span>
+                </div>
+                <p className="sec-note" style={{ margin: 0 }}>
+                  {/*
+                   * 두 경우를 구분한다. robots.txt 만 보는 호스트는 앞으로도 값이
+                   * 안 생기고, 상세를 수집하는 서비스는 다음 수집부터 값이 찬다.
+                   * 한 문장으로 뭉뚱그리면 "영영 못 본다" 로 읽힌다.
+                   */}
+                  {d
+                    ? '이 항목이 추가되기 전에 수집된 데이터입니다. 다음 수집부터 표시됩니다.'
+                    : '상세 페이지를 수집하지 않는 호스트라 측정 대상이 아닙니다.'}
+                </p>
+              </div>
+            );
+          }
+          const ok = d.ok ?? 0;
+          const ni = d.index.noindex ?? 0;
+          const pct = ok > 0 ? Math.round((ni / ok) * 100) : 0;
+          const level = ni === 0 ? 'good' : ni === ok ? 'crit' : 'warn';
+          return (
+            <div className="panel" key={e.key}>
+              <div className="panel-head">
+                <h3 style={{ color: e.hex }}>{e.name}</h3>
+                <span className={`pill ${level}`}>
+                  {ni === 0 ? '색인 허용' : `noindex ${pct}%`}
+                </span>
+              </div>
+              <div className="card-stats">
+                <div>
+                  <b>{ni}</b>
+                  <span> / {ok} 색인 거부</span>
+                </div>
+                <div>
+                  <b>{d.index.declared ?? 0}</b>
+                  <span> / {ok} 지시 명시</span>
+                </div>
+              </div>
+              {(d.index.declared ?? 0) < ok && (
+                <p className="sec-note" style={{ margin: 'var(--s-2) 0 0' }}>
+                  지시가 없는 {ok - (d.index.declared ?? 0)}건은 기본값(색인 허용)으로
+                  동작합니다.
+                </p>
+              )}
+              {d.index.samples?.length > 0 && (
+                <ul className="act-samples">
+                  {d.index.samples.slice(0, 3).map((x) => (
+                    <li key={x.url}>
+                      <a href={x.url} target="_blank" rel="noreferrer">
+                        {x.url.replace(/^https?:\/\/[^/]+/, '')}
+                      </a>
+                      <span className="act-raw">{x.raw}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           );
         })}
       </div>

@@ -15,3 +15,6 @@ credentials.json
 # IDE
 .idea/
 .vscode/
+
+# 내부 문서 — 공개 레포이므로 커밋하지 않는다 (Google Drive 로만 공유)
+docs/
