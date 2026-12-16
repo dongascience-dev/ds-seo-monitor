@@ -144,6 +144,12 @@ export function OtherHosts({ otherHosts, periods, serviceClicks }) {
         전체라 이 호스트들도 같이 잡히는데, 서비스 탭에는 나타나지 않습니다. 전체
         클릭의 {((o.current.clicks / whole) * 100).toFixed(1)}% 입니다.
       </p>
+      <p className="sec-note">
+        유입 집계 밖이라는 뜻이지 점검 밖이라는 뜻은 아닙니다 —{' '}
+        <b>통합고객센터(help)는 여기 수치에 들어가 있으면서 「조치」·「SEO · AEO ·
+        GEO」·「봇 접근」 탭에서는 서비스로 점검합니다.</b> 유입이 주간 클릭 10 안팎이라
+        같은 축에 올리면 선이 바닥에 붙어서 축만 나눈 것입니다.
+      </p>
 
       <div className="panel">
         <div className="card-stats" style={{ borderTop: 0, paddingTop: 0 }}>

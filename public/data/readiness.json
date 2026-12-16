@@ -1,22 +1,25 @@
 {
-  "measuredAt": "2026-12-14",
-  "generatedAt": "2026-12-14T08:46:06.699Z",
+  "measuredAt": "2026-12-16",
+  "generatedAt": "2026-12-16T05:20:18.324Z",
   "source": "자동 측정 — robots.txt · sitemap.xml · 상세 페이지 크롤 (서비스당 최대 150건)",
   "caveat": "배점(가중치)은 업계 표준이 아니라 이 문서의 선택이다. 충족률은 실측이므로 서비스 간 순서는 신뢰할 수 있으나, 절대 점수는 배점을 바꾸면 달라진다. \"핵심 상세 수록\" 항목의 분모(전체 콘텐츠 수)만 추정치이며 auto:false 로 표시했다.",
   "services": [
     "donga",
     "dl",
-    "store"
+    "store",
+    "help"
   ],
   "serviceNames": {
     "donga": "동아사이언스",
     "dl": "d라이브러리",
-    "store": "DS스토어"
+    "store": "DS스토어",
+    "help": "통합고객센터"
   },
   "serviceOrigins": {
     "donga": "https://www.dongascience.com",
     "dl": "https://dl.dongascience.com",
-    "store": "https://dsstore.dongascience.com"
+    "store": "https://dsstore.dongascience.com",
+    "help": "https://help.dongascience.com"
   },
   "axes": [
     {
@@ -32,12 +35,14 @@
           "scores": {
             "donga": 20,
             "dl": 10,
-            "store": 10
+            "store": 10,
+            "help": 0
           },
           "notes": {
-            "donga": "2026-12-14T06:45:00.000Z · 0일 전",
-            "dl": "2026-11-10 · 34일 전",
-            "store": "2026-11-26 · 18일 전"
+            "donga": "2026-12-16T03:00:00.000Z · 0일 전",
+            "dl": "2026-11-10 · 36일 전",
+            "store": "2026-11-26 · 20일 전",
+            "help": "사이트맵 없음"
           }
         },
         {
@@ -48,28 +53,32 @@
           "scores": {
             "donga": 10,
             "dl": 10,
-            "store": 20
+            "store": 20,
+            "help": 0
           },
           "notes": {
-            "donga": "251/80,094 · 0.31%",
+            "donga": "252/80,094 · 0.31%",
             "dl": "395/34,700 · 1.14%",
-            "store": "4245/4,260 · 99.65% · 분모=사이트맵 수록분(독립 집계 아님)"
+            "store": "4239/4,260 · 99.51% · 분모=사이트맵 수록분(독립 집계 아님)",
+            "help": "0/959 · 0.00%"
           }
         },
         {
           "name": "색인 낭비 없음",
           "max": 15,
           "auto": true,
-          "rule": "10% 미만 15 / 30% 미만 8 / 그 이상 0",
+          "rule": "10% 미만 15 / 30% 미만 8 / 그 이상 0 · 사이트맵 자체가 없으면 0",
           "scores": {
             "donga": 15,
             "dl": 15,
-            "store": 15
+            "store": 15,
+            "help": 0
           },
           "notes": {
-            "donga": "중복·검색결과 0/266 · 0.0%",
+            "donga": "중복·검색결과 0/267 · 0.0%",
             "dl": "중복·검색결과 0/1722 · 0.0%",
-            "store": "중복·검색결과 0/4529 · 0.0%"
+            "store": "중복·검색결과 0/4525 · 0.0%",
+            "help": "사이트맵 없음 — 잴 대상이 없다"
           }
         },
         {
@@ -78,14 +87,16 @@
           "auto": true,
           "rule": "충족률 × 15 (연속값)",
           "scores": {
-            "donga": 14.7,
+            "donga": 14.5,
             "dl": 0,
-            "store": 15
+            "store": 15,
+            "help": 0
           },
           "notes": {
-            "donga": "147/150 · 98.0%",
+            "donga": "145/150 · 96.7%",
             "dl": "0/150 · 0.0%",
-            "store": "150/150 · 100.0%"
+            "store": "150/150 · 100.0%",
+            "help": "0/44 · 0.0%"
           }
         },
         {
@@ -96,12 +107,14 @@
           "scores": {
             "donga": 15,
             "dl": 14.8,
-            "store": 15
+            "store": 15,
+            "help": 0
           },
           "notes": {
             "donga": "150/150 · 100.0%",
             "dl": "148/150 · 98.7% · 같은 제목 최다 2건",
-            "store": "150/150 · 100.0%"
+            "store": "150/150 · 100.0%",
+            "help": "0/44 · 0.0% · 같은 제목 최다 44건"
           }
         },
         {
@@ -111,13 +124,15 @@
           "rule": "있기만 하면 되는 항목이라 배점을 낮췄다. 내용이 갈리는지는 AEO 의 설명 고유성에서 본다",
           "scores": {
             "donga": 5,
-            "dl": 4.2,
-            "store": 5
+            "dl": 4.3,
+            "store": 5,
+            "help": 0
           },
           "notes": {
             "donga": "150/150 · 100.0%",
-            "dl": "126/150 · 84.0%",
-            "store": "150/150 · 100.0%"
+            "dl": "129/150 · 86.0%",
+            "store": "150/150 · 100.0%",
+            "help": "0/44 · 0.0%"
           }
         },
         {
@@ -128,12 +143,14 @@
           "scores": {
             "donga": 10,
             "dl": 10,
-            "store": 10
+            "store": 10,
+            "help": 10
           },
           "notes": {
             "donga": "Googlebot 허용 · Bingbot 허용 · Yeti 허용",
             "dl": "Googlebot 허용 · Bingbot 허용 · Yeti 허용",
-            "store": "Googlebot 허용 · Bingbot 허용 · Yeti 허용"
+            "store": "Googlebot 허용 · Bingbot 허용 · Yeti 허용",
+            "help": "Googlebot 허용 · Bingbot 허용 · Yeti 허용 · robots.txt 없음(규칙 없음 = 허용)"
           }
         }
       ]
@@ -151,12 +168,14 @@
           "scores": {
             "donga": 30,
             "dl": 30,
-            "store": 0
+            "store": 0,
+            "help": 0
           },
           "notes": {
             "donga": "150/150 · 100.0% · WebSite, NewsArticle",
             "dl": "150/150 · 100.0% · WebSite, Product",
-            "store": "0/150 · 0.0%"
+            "store": "0/150 · 0.0%",
+            "help": "0/44 · 0.0%"
           }
         },
         {
@@ -167,12 +186,14 @@
           "scores": {
             "donga": 25,
             "dl": 0,
-            "store": 0
+            "store": 0,
+            "help": 0
           },
           "notes": {
             "donga": "150/150 · 100.0%",
             "dl": "0/150 · 0.0%",
-            "store": "0/150 · 0.0%"
+            "store": "0/150 · 0.0%",
+            "help": "0/44 · 0.0%"
           }
         },
         {
@@ -182,13 +203,15 @@
           "rule": "meta description 충족률 × 15",
           "scores": {
             "donga": 15,
-            "dl": 12.6,
-            "store": 15
+            "dl": 12.9,
+            "store": 15,
+            "help": 0
           },
           "notes": {
             "donga": "150/150 · 100.0%",
-            "dl": "126/150 · 84.0%",
-            "store": "150/150 · 100.0%"
+            "dl": "129/150 · 86.0%",
+            "store": "150/150 · 100.0%",
+            "help": "0/44 · 0.0%"
           }
         },
         {
@@ -197,14 +220,16 @@
           "auto": true,
           "rule": "자기만의 설명을 가진 페이지 비율 × 10 — 답변 엔진이 페이지를 구별하려면 요약문이 갈려야 한다",
           "scores": {
-            "donga": 9.5,
-            "dl": 5.2,
-            "store": 5.9
+            "donga": 9.7,
+            "dl": 7.5,
+            "store": 3.7,
+            "help": 0
           },
           "notes": {
-            "donga": "143/150 · 95.3% · 같은 설명 최다 3건",
-            "dl": "78/150 · 52.0% · 같은 설명 최다 10건",
-            "store": "89/150 · 59.3% · 같은 설명 최다 19건"
+            "donga": "145/150 · 96.7% · 같은 설명 최다 3건",
+            "dl": "113/150 · 75.3% · 같은 설명 최다 5건",
+            "store": "56/150 · 37.3% · 같은 설명 최다 94건",
+            "help": "0/44 · 0.0%"
           }
         },
         {
@@ -215,12 +240,14 @@
           "scores": {
             "donga": 0,
             "dl": 0,
-            "store": 0
+            "store": 0,
+            "help": 0
           },
           "notes": {
             "donga": "0/150 · 0.0%",
             "dl": "0/150 · 0.0%",
-            "store": "0/150 · 0.0%"
+            "store": "0/150 · 0.0%",
+            "help": "0/44 · 0.0%"
           }
         },
         {
@@ -229,14 +256,16 @@
           "auto": true,
           "rule": "충족률 × 10 (연속값)",
           "scores": {
-            "donga": 9.8,
+            "donga": 9.7,
             "dl": 0,
-            "store": 10
+            "store": 10,
+            "help": 0
           },
           "notes": {
-            "donga": "147/150 · 98.0%",
+            "donga": "145/150 · 96.7%",
             "dl": "0/150 · 0.0%",
-            "store": "150/150 · 100.0%"
+            "store": "150/150 · 100.0%",
+            "help": "0/44 · 0.0%"
           }
         }
       ]
@@ -254,12 +283,14 @@
           "scores": {
             "donga": 15,
             "dl": 15,
-            "store": 15
+            "store": 15,
+            "help": 15
           },
           "notes": {
             "donga": "ChatGPT 검색 색인 · 허용",
             "dl": "ChatGPT 검색 색인 · 허용",
-            "store": "ChatGPT 검색 색인 · 허용"
+            "store": "ChatGPT 검색 색인 · 허용",
+            "help": "ChatGPT 검색 색인 · 허용"
           }
         },
         {
@@ -270,12 +301,14 @@
           "scores": {
             "donga": 30,
             "dl": 30,
-            "store": 30
+            "store": 30,
+            "help": 30
           },
           "notes": {
             "donga": "ChatGPT 실시간 조회 · 허용",
             "dl": "ChatGPT 실시간 조회 · 허용",
-            "store": "ChatGPT 실시간 조회 · 허용"
+            "store": "ChatGPT 실시간 조회 · 허용",
+            "help": "ChatGPT 실시간 조회 · 허용"
           }
         },
         {
@@ -286,12 +319,14 @@
           "scores": {
             "donga": 15,
             "dl": 15,
-            "store": 15
+            "store": 15,
+            "help": 15
           },
           "notes": {
             "donga": "Claude 검색 색인 · 허용",
             "dl": "Claude 검색 색인 · 허용",
-            "store": "Claude 검색 색인 · 허용"
+            "store": "Claude 검색 색인 · 허용",
+            "help": "Claude 검색 색인 · 허용"
           }
         },
         {
@@ -302,12 +337,14 @@
           "scores": {
             "donga": 15,
             "dl": 15,
-            "store": 15
+            "store": 15,
+            "help": 15
           },
           "notes": {
             "donga": "Perplexity 색인 · 허용",
             "dl": "Perplexity 색인 · 허용",
-            "store": "Perplexity 색인 · 허용"
+            "store": "Perplexity 색인 · 허용",
+            "help": "Perplexity 색인 · 허용"
           }
         },
         {
@@ -318,12 +355,14 @@
           "scores": {
             "donga": 0,
             "dl": 25,
-            "store": 25
+            "store": 25,
+            "help": 25
           },
           "notes": {
             "donga": "허용 목록 밖 전부 차단 · 이름 적힌 26종만 통과",
             "dl": "목록에 없는 봇도 통과",
-            "store": "목록에 없는 봇도 통과"
+            "store": "목록에 없는 봇도 통과",
+            "help": "robots.txt 없음(HTTP 404) — 규칙이 없어 전부 통과. 열기로 정한 것이 아니라 정한 것이 없는 상태다"
           }
         }
       ]
@@ -440,6 +479,10 @@
         {
           "ua": "Bytespider",
           "role": "바이트댄스 학습"
+        },
+        {
+          "ua": "Amazonbot",
+          "role": "아마존(알렉사) 학습"
         }
       ]
     },
@@ -476,6 +519,7 @@
       "robots": {
         "status": 200,
         "valid": true,
+        "absent": false,
         "boilerplate": false,
         "bots": {
           "Googlebot": true,
@@ -496,6 +540,7 @@
           "Meta-ExternalAgent": true,
           "CCBot": true,
           "Bytespider": true,
+          "Amazonbot": true,
           "facebookexternalhit": true,
           "Twitterbot": true,
           "kakaotalk-scrap": true,
@@ -509,6 +554,47 @@
         ],
         "raw": "User-Agent: *\nAllow: /\n\nSitemap: https://jisatam.dongascience.com/sitemap.xml\n"
       }
+    },
+    {
+      "key": "popcorn",
+      "name": "팝콘플래닛",
+      "origin": "https://www.popcornplanet.co.kr",
+      "robots": {
+        "status": 200,
+        "valid": true,
+        "absent": false,
+        "boilerplate": false,
+        "bots": {
+          "Googlebot": true,
+          "Bingbot": true,
+          "Yeti": true,
+          "Daumoa": true,
+          "Applebot": true,
+          "OAI-SearchBot": true,
+          "ChatGPT-User": true,
+          "Claude-SearchBot": true,
+          "Claude-User": true,
+          "PerplexityBot": true,
+          "Perplexity-User": true,
+          "GPTBot": true,
+          "ClaudeBot": true,
+          "Google-Extended": true,
+          "Applebot-Extended": true,
+          "Meta-ExternalAgent": true,
+          "CCBot": true,
+          "Bytespider": true,
+          "Amazonbot": true,
+          "facebookexternalhit": true,
+          "Twitterbot": true,
+          "kakaotalk-scrap": true,
+          "Slackbot-LinkExpanding": true
+        },
+        "defaultAllow": true,
+        "hasCatchAll": true,
+        "namedAgents": [],
+        "sitemaps": [],
+        "raw": "User-Agent: *\nAllow: /\nDisallow: /api/\nDisallow: /mypage/\nDisallow: /sso/\nDisallow: /register/\nDisallow: /write/\nDisallow: /user/\nDisallow: /astronaut/my-application/\n\n"
+      }
     }
   ],
   "measurements": {
@@ -516,6 +602,7 @@
       "robots": {
         "status": 200,
         "valid": true,
+        "absent": false,
         "boilerplate": false,
         "bots": {
           "Googlebot": true,
@@ -536,6 +623,7 @@
           "Meta-ExternalAgent": true,
           "CCBot": false,
           "Bytespider": false,
+          "Amazonbot": false,
           "facebookexternalhit": true,
           "Twitterbot": true,
           "kakaotalk-scrap": true,
@@ -659,15 +747,15 @@
       "sitemap": {
         "ok": true,
         "status": 200,
-        "total": 266,
+        "total": 267,
         "buckets": {
-          "detail": 251,
+          "detail": 252,
           "duplicate": 0,
           "search": 0,
           "list": 13,
           "other": 2
         },
-        "newestLastmod": "2026-12-14T06:45:00.000Z",
+        "newestLastmod": "2026-12-16T03:00:00.000Z",
         "staleDays": 0,
         "dynamic": true
       },
@@ -679,7 +767,7 @@
         "h1": 150,
         "jsonLd": 150,
         "dateModified": 0,
-        "canonical": 147,
+        "canonical": 145,
         "description": 150,
         "titleUnique": {
           "unique": 150,
@@ -687,8 +775,8 @@
           "topDup": 1
         },
         "descUnique": {
-          "unique": 143,
-          "distinct": 146,
+          "unique": 145,
+          "distinct": 147,
           "topDup": 3
         },
         "softNotFound": 0,
@@ -696,6 +784,39 @@
           "WebSite",
           "NewsArticle"
         ],
+        "population": 252,
+        "headings": {
+          "h2": 150,
+          "h3": 150,
+          "none": 0
+        },
+        "index": {
+          "declared": 150,
+          "noindex": 5,
+          "nofollow": 0,
+          "samples": [
+            {
+              "url": "https://www.dongascience.com/en/news/81410",
+              "raw": "noindex, follow"
+            },
+            {
+              "url": "https://www.dongascience.com/en/news/81401",
+              "raw": "noindex, follow"
+            },
+            {
+              "url": "https://www.dongascience.com/en/news/81416",
+              "raw": "noindex, follow"
+            },
+            {
+              "url": "https://www.dongascience.com/en/news/81406",
+              "raw": "noindex, follow"
+            },
+            {
+              "url": "https://www.dongascience.com/en/news/81426",
+              "raw": "noindex, follow"
+            }
+          ]
+        },
         "schema": {
           "contentPages": 150,
           "boilerplateOnly": 0,
@@ -706,46 +827,55 @@
           "samples": []
         },
         "alt": {
-          "images": 5737,
-          "missing": 75,
-          "decorative": 1119,
-          "pages": 75,
+          "images": 5679,
+          "missing": 64,
+          "decorative": 1068,
+          "pages": 64,
           "samples": [
-            "https://www.dongascience.com/ko/news/81390",
-            "https://www.dongascience.com/ko/news/81392",
-            "https://www.dongascience.com/ko/news/81333",
-            "https://www.dongascience.com/ko/news/81382",
-            "https://www.dongascience.com/ko/news/81381"
-          ]
+            "https://www.dongascience.com/ko/news/81422",
+            "https://www.dongascience.com/ko/news/81421",
+            "https://www.dongascience.com/ko/news/81425",
+            "https://www.dongascience.com/ko/news/81410",
+            "https://www.dongascience.com/ko/news/81400"
+          ],
+          "server": {
+            "images": 5443,
+            "missing": 64,
+            "decorative": 1067
+          },
+          "client": {
+            "images": 236,
+            "missing": 0,
+            "decorative": 1
+          }
         },
         "insecure": {
-          "linkPages": 75,
+          "linkPages": 64,
           "assetPages": 0,
           "samples": [
             "http://www.dongascience.com/redirect.php?atype=W&amp;idx=5606",
             "http://www.dongascience.com/redirect.php?atype=W&amp;idx=5523",
-            "http://www.dongascience.com/redirect.php?atype=W&amp;idx=5605",
-            "http://www.dongascience.com/redirect.php?atype=W&amp;idx=5458"
+            "http://www.dongascience.com/redirect.php?atype=W&amp;idx=5616"
           ]
         },
         "html": {
-          "medianKb": 216,
+          "medianKb": 207,
           "p90Kb": 230,
-          "maxKb": 256,
+          "maxKb": 252,
           "over500": 0,
           "over1m": 0,
           "heaviest": [
             {
-              "url": "https://www.dongascience.com/ko/news/81390",
-              "kb": 256
+              "url": "https://www.dongascience.com/ko/news/81421",
+              "kb": 252
             },
             {
-              "url": "https://www.dongascience.com/ko/news/81261",
-              "kb": 240
+              "url": "https://www.dongascience.com/ko/news/81305",
+              "kb": 243
             },
             {
-              "url": "https://www.dongascience.com/ko/news/81279",
-              "kb": 238
+              "url": "https://www.dongascience.com/ko/news/81320",
+              "kb": 241
             }
           ]
         }
@@ -759,6 +889,7 @@
       "robots": {
         "status": 200,
         "valid": true,
+        "absent": false,
         "boilerplate": false,
         "bots": {
           "Googlebot": true,
@@ -779,6 +910,7 @@
           "Meta-ExternalAgent": true,
           "CCBot": true,
           "Bytespider": true,
+          "Amazonbot": true,
           "facebookexternalhit": true,
           "Twitterbot": true,
           "kakaotalk-scrap": true,
@@ -793,7 +925,7 @@
         "raw": "User-Agent: *\nAllow: /\n\nSitemap: https://dl.dongascience.com/sitemap.xml\n"
       },
       "renderAssets": {
-        "total": 36,
+        "total": 43,
         "blocked": 0,
         "prefixes": [],
         "samples": []
@@ -887,7 +1019,7 @@
           "other": 0
         },
         "newestLastmod": "2026-11-10",
-        "staleDays": 34,
+        "staleDays": 36,
         "dynamic": false
       },
       "detail": {
@@ -899,37 +1031,65 @@
         "jsonLd": 150,
         "dateModified": 0,
         "canonical": 0,
-        "description": 126,
+        "description": 129,
         "titleUnique": {
           "unique": 148,
           "distinct": 149,
           "topDup": 2
         },
         "descUnique": {
-          "unique": 78,
-          "distinct": 92,
-          "topDup": 10
+          "unique": 113,
+          "distinct": 119,
+          "topDup": 5
         },
         "softNotFound": 0,
         "jsonLdTypes": [
           "WebSite",
           "Product"
         ],
-        "schema": {
-          "contentPages": 150,
-          "boilerplateOnly": 0,
-          "tally": {
-            "WebSite": 150,
-            "Product": 150
-          },
+        "population": 395,
+        "headings": {
+          "h2": 0,
+          "h3": 0,
+          "none": 150
+        },
+        "index": {
+          "declared": 150,
+          "noindex": 0,
+          "nofollow": 0,
           "samples": []
         },
+        "schema": {
+          "contentPages": 133,
+          "boilerplateOnly": 17,
+          "tally": {
+            "WebSite": 150,
+            "Product": 133
+          },
+          "samples": [
+            "https://dl.dongascience.com/dl/scibookmark/detail/130",
+            "https://dl.dongascience.com/dl/scibookmark/detail/131",
+            "https://dl.dongascience.com/dl/premium/detail/140",
+            "https://dl.dongascience.com/dl/premium/detail/141",
+            "https://dl.dongascience.com/dl/worksheet/detail/143"
+          ]
+        },
         "alt": {
-          "images": 1683,
+          "images": 1698,
           "missing": 0,
-          "decorative": 933,
+          "decorative": 936,
           "pages": 0,
-          "samples": []
+          "samples": [],
+          "server": {
+            "images": 1698,
+            "missing": 0,
+            "decorative": 936
+          },
+          "client": {
+            "images": 0,
+            "missing": 0,
+            "decorative": 0
+          }
         },
         "insecure": {
           "linkPages": 0,
@@ -937,23 +1097,23 @@
           "samples": []
         },
         "html": {
-          "medianKb": 104,
+          "medianKb": 105,
           "p90Kb": 121,
-          "maxKb": 175,
+          "maxKb": 158,
           "over500": 0,
           "over1m": 0,
           "heaviest": [
             {
-              "url": "https://dl.dongascience.com/dl/cartoon/detail/51",
-              "kb": 175
+              "url": "https://dl.dongascience.com/dl/series/detail/101",
+              "kb": 158
             },
             {
-              "url": "https://dl.dongascience.com/dl/cartoon/detail/53",
-              "kb": 174
+              "url": "https://dl.dongascience.com/dl/cartoon/detail/52",
+              "kb": 151
             },
             {
-              "url": "https://dl.dongascience.com/dl/cartoon/detail/60",
-              "kb": 154
+              "url": "https://dl.dongascience.com/dl/cartoon/detail/57",
+              "kb": 136
             }
           ]
         }
@@ -967,6 +1127,7 @@
       "robots": {
         "status": 200,
         "valid": true,
+        "absent": false,
         "boilerplate": false,
         "bots": {
           "Googlebot": true,
@@ -987,6 +1148,7 @@
           "Meta-ExternalAgent": true,
           "CCBot": true,
           "Bytespider": true,
+          "Amazonbot": true,
           "facebookexternalhit": true,
           "Twitterbot": true,
           "kakaotalk-scrap": true,
@@ -1018,7 +1180,7 @@
         },
         {
           "path": "/sub/event/view",
-          "total": 9,
+          "total": 11,
           "sampled": 5,
           "withContent": 0,
           "types": []
@@ -1072,16 +1234,16 @@
       "sitemap": {
         "ok": true,
         "status": 200,
-        "total": 4529,
+        "total": 4525,
         "buckets": {
-          "detail": 4245,
+          "detail": 4239,
           "duplicate": 0,
           "search": 0,
-          "list": 284,
+          "list": 286,
           "other": 0
         },
         "newestLastmod": "2026-11-26",
-        "staleDays": 18,
+        "staleDays": 20,
         "dynamic": false
       },
       "detail": {
@@ -1100,60 +1262,82 @@
           "topDup": 1
         },
         "descUnique": {
-          "unique": 89,
-          "distinct": 105,
-          "topDup": 19
+          "unique": 56,
+          "distinct": 57,
+          "topDup": 94
         },
         "softNotFound": 0,
         "jsonLdTypes": [],
+        "population": 4239,
+        "headings": {
+          "h2": 1,
+          "h3": 0,
+          "none": 149
+        },
+        "index": {
+          "declared": 150,
+          "noindex": 0,
+          "nofollow": 0,
+          "samples": []
+        },
         "schema": {
           "contentPages": 0,
           "boilerplateOnly": 0,
           "tally": {},
           "samples": [
-            "https://dsstore.dongascience.com/product/DMTmtRmQ",
-            "https://dsstore.dongascience.com/product/i7veYhXP",
-            "https://dsstore.dongascience.com/product/oMRrGp4M",
-            "https://dsstore.dongascience.com/product/yWGOLYRD",
-            "https://dsstore.dongascience.com/product/ryPSYSZ3"
+            "https://dsstore.dongascience.com/product/pPLBOFtJ",
+            "https://dsstore.dongascience.com/product/OA5SmN2l",
+            "https://dsstore.dongascience.com/product/q9h7bL1C",
+            "https://dsstore.dongascience.com/product/XcxpUhTr",
+            "https://dsstore.dongascience.com/product/h2iZIJ2O"
           ]
         },
         "alt": {
-          "images": 1861,
-          "missing": 0,
-          "decorative": 495,
-          "pages": 0,
-          "samples": []
+          "images": 2315,
+          "missing": 303,
+          "decorative": 593,
+          "pages": 116,
+          "samples": [
+            "https://dsstore.dongascience.com/product/t1k18BRz",
+            "https://dsstore.dongascience.com/product/mWrHGHG4",
+            "https://dsstore.dongascience.com/product/ktWjl2I4",
+            "https://dsstore.dongascience.com/product/23090106",
+            "https://dsstore.dongascience.com/product/23080011"
+          ],
+          "server": {
+            "images": 1888,
+            "missing": 2,
+            "decorative": 484
+          },
+          "client": {
+            "images": 427,
+            "missing": 301,
+            "decorative": 109
+          }
         },
         "insecure": {
           "linkPages": 0,
-          "assetPages": 8,
-          "samples": [
-            "http://office.dongascience.com/attach/product/de407745-a732-45e3-b164-2ad69aab77ee.jpg",
-            "http://office.dongascience.com/attach/product/1d402af6-004b-43ec-a99c-c858036d4132.jpg",
-            "http://office.dongascience.com/attach/product/26ee1a4f-e92b-469d-8a11-d6f12f467e1d.jpg",
-            "http://office.dongascience.com/attach/product/1d20b8ed-0d6b-494d-bc6e-0b44706ac1d5.jpg",
-            "http://office.dongascience.com/attach/product/d135c59d-18e9-429f-b18c-e5bd7b8ea01b.jpg"
-          ]
+          "assetPages": 0,
+          "samples": []
         },
         "html": {
           "medianKb": 191,
-          "p90Kb": 212,
-          "maxKb": 264,
+          "p90Kb": 225,
+          "maxKb": 305,
           "over500": 0,
           "over1m": 0,
           "heaviest": [
             {
-              "url": "https://dsstore.dongascience.com/product/M37llWCH",
-              "kb": 264
+              "url": "https://dsstore.dongascience.com/product/mo4dNZUT",
+              "kb": 305
             },
             {
-              "url": "https://dsstore.dongascience.com/product/hG1BkC5b",
-              "kb": 260
+              "url": "https://dsstore.dongascience.com/product/23060001",
+              "kb": 290
             },
             {
-              "url": "https://dsstore.dongascience.com/product/Oo385Ay3",
-              "kb": 233
+              "url": "https://dsstore.dongascience.com/product/PdNCyoWQ",
+              "kb": 275
             }
           ]
         }
@@ -1162,6 +1346,172 @@
         "value": 4260,
         "source": "사이트맵 /product/ 수록 건수 (2026-11-30)",
         "derived": true
+      }
+    },
+    "help": {
+      "robots": {
+        "status": 404,
+        "valid": false,
+        "absent": true,
+        "boilerplate": false,
+        "bots": {
+          "Googlebot": true,
+          "Bingbot": true,
+          "Yeti": true,
+          "Daumoa": true,
+          "Applebot": true,
+          "OAI-SearchBot": true,
+          "ChatGPT-User": true,
+          "Claude-SearchBot": true,
+          "Claude-User": true,
+          "PerplexityBot": true,
+          "Perplexity-User": true,
+          "GPTBot": true,
+          "ClaudeBot": true,
+          "Google-Extended": true,
+          "Applebot-Extended": true,
+          "Meta-ExternalAgent": true,
+          "CCBot": true,
+          "Bytespider": true,
+          "Amazonbot": true,
+          "facebookexternalhit": true,
+          "Twitterbot": true,
+          "kakaotalk-scrap": true,
+          "Slackbot-LinkExpanding": true
+        },
+        "defaultAllow": true,
+        "hasCatchAll": false,
+        "namedAgents": [],
+        "sitemaps": [],
+        "raw": ""
+      },
+      "renderAssets": {
+        "total": 10,
+        "blocked": 0,
+        "prefixes": [],
+        "samples": []
+      },
+      "pathGroups": [],
+      "sitemap": {
+        "ok": false,
+        "status": 404,
+        "total": 0,
+        "buckets": {
+          "detail": 0,
+          "duplicate": 0,
+          "search": 0,
+          "list": 0,
+          "other": 0
+        },
+        "newestLastmod": null,
+        "staleDays": null,
+        "dynamic": false
+      },
+      "detail": {
+        "requested": 44,
+        "ok": 44,
+        "failed": 0,
+        "source": "GSC 노출",
+        "h1": 0,
+        "jsonLd": 0,
+        "dateModified": 0,
+        "canonical": 0,
+        "description": 0,
+        "titleUnique": {
+          "unique": 0,
+          "distinct": 1,
+          "topDup": 44
+        },
+        "descUnique": {
+          "unique": 0,
+          "distinct": 0,
+          "topDup": 0
+        },
+        "softNotFound": 0,
+        "jsonLdTypes": [],
+        "population": 44,
+        "headings": {
+          "h2": 44,
+          "h3": 0,
+          "none": 0
+        },
+        "index": {
+          "declared": 0,
+          "noindex": 0,
+          "nofollow": 0,
+          "samples": []
+        },
+        "schema": {
+          "contentPages": 0,
+          "boilerplateOnly": 0,
+          "tally": {},
+          "samples": [
+            "https://help.dongascience.com/contents/view/1117",
+            "https://help.dongascience.com/contents/view/1124",
+            "https://help.dongascience.com/contents/view/231",
+            "https://help.dongascience.com/contents/view/285",
+            "https://help.dongascience.com/contents/view/218"
+          ]
+        },
+        "alt": {
+          "images": 917,
+          "missing": 34,
+          "decorative": 135,
+          "pages": 19,
+          "samples": [
+            "https://help.dongascience.com/contents/view/542",
+            "https://help.dongascience.com/contents/view/557",
+            "https://help.dongascience.com/contents/view/123",
+            "https://help.dongascience.com/contents/view/184",
+            "https://help.dongascience.com/contents/view/348"
+          ],
+          "server": {
+            "images": 917,
+            "missing": 34,
+            "decorative": 135
+          },
+          "client": {
+            "images": 0,
+            "missing": 0,
+            "decorative": 0
+          }
+        },
+        "insecure": {
+          "linkPages": 44,
+          "assetPages": 0,
+          "samples": [
+            "http://about.dongascience.com/",
+            "http://www.dongascience.com/",
+            "http://kids.dongascience.com/",
+            "http://dl.dongascience.com/",
+            "http://star.dongascience.com/"
+          ]
+        },
+        "html": {
+          "medianKb": 34,
+          "p90Kb": 38,
+          "maxKb": 43,
+          "over500": 0,
+          "over1m": 0,
+          "heaviest": [
+            {
+              "url": "https://help.dongascience.com/contents/view/1108",
+              "kb": 43
+            },
+            {
+              "url": "https://help.dongascience.com/contents/view/218",
+              "kb": 41
+            },
+            {
+              "url": "https://help.dongascience.com/contents/view/542",
+              "kb": 38
+            }
+          ]
+        }
+      },
+      "contentEstimate": {
+        "value": 959,
+        "source": "FAQ 6개 분류 114문항 + 공지사항 845건 — 목록 113쪽 전수 집계 (2026-12-16)"
       }
     }
   },

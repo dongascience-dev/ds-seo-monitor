@@ -24,6 +24,8 @@
   --s-donga: #2a78d6;
   --s-dl: #eb6834;
   --s-store: #1baf7a;
+  /* 점검 전용 — 유입 서비스 셋과 색이 겹치지 않아야 범례에서 갈린다. */
+  --s-help: #b03a8f;
 
   --good: #0ca30c;
   --warn: #fab219;
@@ -86,6 +88,7 @@
     --s-donga: #3987e5;
     --s-dl: #d95926;
     --s-store: #199e70;
+    --s-help: #d472b8;
     --info: #9aa3b2;
   --pending: #b6a2f0;
     --good-bg: rgba(12, 163, 12, 0.2);
@@ -114,6 +117,7 @@
   --s-donga: #3987e5;
   --s-dl: #d95926;
   --s-store: #199e70;
+  --s-help: #d472b8;
   --info: #9aa3b2;
   --pending: #b6a2f0;
   --good-bg: rgba(12, 163, 12, 0.2);
@@ -278,6 +282,19 @@ td.n, th.n {
   text-align: right; font-family: 'IBM Plex Mono', monospace;
   font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap;
 }
+/*
+ * 준비도 표의 근거 한 줄.
+ *
+ * `td.n` 이 nowrap 이라 근거가 길면 그만큼 열이 벌어진다. 서비스가 셋일 때는
+ * 넘치지 않았는데 통합고객센터가 더해지면서 마지막 열이 화면 밖으로 나갔다 —
+ * 나란히 놓고 비교하라고 만든 표에서 한 서비스가 안 보이면 표가 아니다.
+ * 근거만 줄바꿈을 허용하고 폭을 묶는다.
+ */
+.score-note {
+  white-space: normal; max-width: 210px; margin-left: auto;
+  font-size: var(--t-xs); color: var(--muted); font-weight: 500; line-height: 1.45;
+}
+
 td a { color: var(--accent-ink); text-decoration: none; }
 td a:hover { text-decoration: underline; }
 .mono { font-family: 'IBM Plex Mono', monospace; font-size: var(--t-sm); }

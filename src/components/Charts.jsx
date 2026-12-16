@@ -18,7 +18,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { SERVICES, compact, nf, serviceHex, shortUrl } from '../lib/format.js';
+import { AUDIT_SERVICES, SERVICES, compact, nf, serviceHex, shortUrl } from '../lib/format.js';
 import { Why } from './Why.jsx';
 
 /**
@@ -274,7 +274,7 @@ export function ReadinessRadar({ axis }) {
   const t = useChartTheme();
   const rows = axis.items.map((item) => {
     const row = { item: item.name, max: item.max };
-    for (const s of SERVICES) {
+    for (const s of AUDIT_SERVICES) {
       row[s.key] = Math.round(((item.scores[s.key] ?? 0) / item.max) * 100);
     }
     return row;
@@ -303,10 +303,10 @@ export function ReadinessRadar({ axis }) {
             {...tooltipProps(t, 'none')}
             formatter={(v, key, entry) => [
               `${v}% (배점 ${entry?.payload?.max})`,
-              SERVICES.find((s) => s.key === key)?.name ?? key,
+              AUDIT_SERVICES.find((s) => s.key === key)?.name ?? key,
             ]}
           />
-          {SERVICES.map((s) => (
+          {AUDIT_SERVICES.map((s) => (
             <Radar
               key={s.key}
               name={s.key}
@@ -319,7 +319,7 @@ export function ReadinessRadar({ axis }) {
         </RadarChart>
       </ResponsiveContainer>
       <div className="legend">
-        {SERVICES.map((s) => (
+        {AUDIT_SERVICES.map((s) => (
           <span key={s.key}>
             <i style={{ background: s.hex }} />
             {s.name}

@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { SERVICES } from '../lib/format.js';
+import { AUDIT_SERVICES } from '../lib/format.js';
 
 /**
  * robots.txt 현황 한 장.
@@ -72,10 +72,20 @@ function findings(e, catalog) {
       level: 'warn',
       text: (
         <>
-          <b>robots.txt 가 없습니다</b> — <code>/robots.txt</code> 를 요청하면 규칙이 아니라
-          HTML 이나 오류 페이지가 돌아옵니다(HTTP {e.robots.status}). 봇에게는 "규칙 없음",
-          즉 전체 허용과 같게 보입니다. 열어 두기로 정한 것과 결과는 같지만{' '}
-          <b>정한 적이 없다는 뜻</b>입니다.
+          <b>robots.txt 가 없습니다</b> —{' '}
+          {e.robots.absent ? (
+            <>
+              <code>/robots.txt</code> 가 HTTP {e.robots.status} 입니다. 파일 자체가
+              없습니다.
+            </>
+          ) : (
+            <>
+              <code>/robots.txt</code> 를 요청하면 규칙이 아니라 HTML 이나 오류 페이지가
+              돌아옵니다(HTTP {e.robots.status}).
+            </>
+          )}{' '}
+          봇에게는 "규칙 없음", 즉 전체 허용과 같게 보입니다. 열어 두기로 정한 것과
+          결과는 같지만 <b>정한 적이 없다는 뜻</b>입니다.
         </>
       ),
     });
@@ -225,10 +235,10 @@ export function RobotsSection({ readiness }) {
   const origins = readiness.serviceOrigins ?? {};
   const checked = catalog.reduce((a, g) => a + g.bots.length, 0);
 
-  // 집계 대상 세 서비스 + robots.txt 만 보는 호스트. 뒤쪽은 색을 주지 않는다 —
+  // 점검 대상 서비스 + robots.txt 만 보는 호스트. 뒤쪽은 색을 주지 않는다 —
   // 다른 탭의 서비스 색과 나란히 두면 "집계에도 들어간다" 로 읽히기 때문이다.
   const entries = [
-    ...SERVICES.filter((s) => readiness.measurements?.[s.key]).map((s) => ({
+    ...AUDIT_SERVICES.filter((s) => readiness.measurements?.[s.key]).map((s) => ({
       key: s.key,
       name: s.name,
       hex: s.hex,
@@ -317,8 +327,10 @@ export function RobotsSection({ readiness }) {
                 <p>
                   {none ? (
                     <>
-                      규칙 파일 대신 HTML 이 돌아옵니다. 봇에게는 <b>규칙 없음</b>, 즉 전체
-                      허용과 같게 보입니다.
+                      {e.robots.absent
+                        ? `파일이 없습니다(HTTP ${e.robots.status}).`
+                        : '규칙 파일 대신 HTML 이 돌아옵니다.'}{' '}
+                      봇에게는 <b>규칙 없음</b>, 즉 전체 허용과 같게 보입니다.
                     </>
                   ) : e.robots.boilerplate ? (
                     <>
@@ -627,9 +639,11 @@ export function RobotsSection({ readiness }) {
               </span>
             </div>
             <pre className="raw">
-              {e.robots.valid === false
-                ? `${e.robots.raw.slice(0, 300)}\n\n— robots.txt 가 아닙니다 —`
-                : e.robots.raw}
+              {e.robots.absent
+                ? `— HTTP ${e.robots.status} · 파일 없음 —`
+                : e.robots.valid === false
+                  ? `${e.robots.raw.slice(0, 300)}\n\n— robots.txt 가 아닙니다 —`
+                  : e.robots.raw}
             </pre>
           </div>
         ))}

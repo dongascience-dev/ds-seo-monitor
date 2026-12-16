@@ -1,4 +1,4 @@
-import { SERVICES, serviceName } from './format.js';
+import { AUDIT_SERVICES, SERVICES, serviceName } from './format.js';
 
 /**
  * 측정값에서 할 일을 뽑는다.
@@ -184,18 +184,66 @@ function forService(key, m) {
       });
     }
 
+    // ── 제목 중복 ────────────────────────────────────────────────
+    //
+    // 검색 결과에서 사람이 제일 먼저 읽는 줄이다. 제목이 겹치면 여러 개가
+    // 떠도 어느 것이 내 질문의 답인지 가려지지 않는다.
+    const tu = d.titleUnique;
+    if (tu && ok > 0 && tu.unique / ok < 0.8) {
+      const allSame = (tu.distinct ?? 0) <= 1;
+      add({
+        id: `${key}-title`,
+        title: allSame ? '모든 페이지의 제목이 같습니다' : '페이지 제목이 서로 겹칩니다',
+        owner: OWNERS.fe,
+        level: allSame ? LEVELS.high : LEVELS.mid,
+        evidence: `상세 ${ok}건 중 자기 제목 ${tu.unique}건 (${pctOf(tu.unique, ok)}%)${
+          tu.topDup > 1 ? ` · 같은 제목 최다 ${tu.topDup}건` : ''
+        }`,
+        detail: allSame
+          ? '검색 결과에 뜨는 줄이 전부 같은 문장입니다. 화면에는 이미 글 제목이 보이고 있으므로, 그 값을 <title> 에 넣는 작업입니다. 새 문구를 만들 필요가 없습니다.'
+          : '같은 제목을 여러 페이지가 나눠 쓰면 검색엔진이 대표를 스스로 고릅니다. 의도한 쪽이 밀릴 수 있습니다.',
+        size: ok - tu.unique,
+      });
+    }
+
+    // ── 설명 메타 ────────────────────────────────────────────────
+    //
+    // 「없다」와 「겹친다」를 가른다. 설명이 한 쪽도 없는 곳에 "서로 겹칩니다"
+    // 라고 적으면 고칠 대상이 엉뚱해진다 — 겹침은 문구를 다시 쓰는 일이고,
+    // 부재는 템플릿에 자리를 만드는 일이다.
+    const desc = d.description ?? 0;
+    if (desc < ok) {
+      const none = desc === 0;
+      add({
+        id: `${key}-desc-missing`,
+        title: none ? '설명 메타가 한 쪽도 없습니다' : '설명 메타가 빠진 상세가 있습니다',
+        owner: OWNERS.fe,
+        level: none ? LEVELS.mid : LEVELS.low,
+        evidence: `상세 ${ok}건 중 ${desc}건 (${pctOf(desc, ok)}%)`,
+        detail:
+          '검색 결과에서 제목 아래 두 줄입니다. 비어 있으면 검색엔진이 본문에서 임의로 끊어 오는데, 머리글이나 안내 문구가 잡히면 무슨 내용인지 알 수 없는 줄이 됩니다.',
+        size: ok - desc,
+      });
+    }
+
     // ── 설명 중복 ────────────────────────────────────────────────
-    const descUnique = d.descUnique;
-    if (typeof descUnique === 'number' && descUnique < 0.8) {
+    //
+    // 수집기는 {unique, distinct, topDup} 객체를 준다. 전에는 비율(숫자)로
+    // 받아 `typeof === 'number'` 로 걸렀는데, 그래서 이 항목은 한 번도 뜬 적이
+    // 없었다 — DS스토어는 150건 중 56건만 자기 설명을 가진 상태였다.
+    const du = d.descUnique;
+    if (du && desc > 0 && du.unique / ok < 0.8) {
       add({
         id: `${key}-desc`,
         title: '상세 설명이 서로 겹칩니다',
         owner: OWNERS.admin,
         level: LEVELS.low,
-        evidence: `고유성 ${Math.round(descUnique * 100)}%`,
+        evidence: `상세 ${ok}건 중 자기 설명 ${du.unique}건 (${pctOf(du.unique, ok)}%)${
+          du.topDup > 1 ? ` · 같은 설명 최다 ${du.topDup}건` : ''
+        }`,
         detail:
           '같은 설명이 여러 페이지에 붙어 있으면 검색엔진이 어느 쪽을 보여 줄지 고르기 어렵습니다. 문구 작성이 필요해 개발 작업이 아닙니다.',
-        size: Math.round((1 - descUnique) * ok),
+        size: ok - du.unique,
       });
     }
 
@@ -226,6 +274,25 @@ function forService(key, m) {
       detail:
         'robots.txt 가 CSS·JS 를 막으면 검색엔진이 페이지를 사람과 다르게 봅니다. 내용이 멀쩡해도 레이아웃이 깨진 상태로 평가됩니다.',
       size: ra.blocked,
+    });
+  }
+
+  // ── robots.txt ─────────────────────────────────────────────────
+  //
+  // 「없음」을 차단으로 적지 않는다. 규칙이 없으면 봇은 전부 통과하므로
+  // 수집이 막히지는 않는다. 그래도 할 일로 남기는 이유는 **사이트맵 주소를
+  // 적어 둘 자리가 없고**, 나중에 경로 하나를 빼야 할 때 손댈 파일이 아예
+  // 없기 때문이다.
+  if (m.robots?.absent) {
+    add({
+      id: `${key}-robots-absent`,
+      title: 'robots.txt 가 없습니다',
+      owner: OWNERS.fe,
+      level: LEVELS.low,
+      evidence: `HTTP ${m.robots.status} — 규칙이 없어 봇은 전부 통과합니다`,
+      detail:
+        '지금 막히는 것은 없습니다. 다만 사이트맵 위치를 알릴 자리가 없고, 특정 경로를 수집에서 빼야 할 때 고칠 파일이 없습니다. 사이트맵을 만들면 그 주소를 적을 곳으로 함께 필요합니다.',
+      size: 1,
     });
   }
 
@@ -268,7 +335,7 @@ function fromRobots(readiness) {
   const out = [];
   const groups = readiness?.botCatalog ?? [];
   const hosts = [
-    ...SERVICES.map((s) => ({ key: s.key, name: s.name, m: readiness?.measurements?.[s.key] })),
+    ...AUDIT_SERVICES.map((s) => ({ key: s.key, name: s.name, m: readiness?.measurements?.[s.key] })),
     ...(readiness?.extraHosts ?? []).map((h) => ({ key: h.key, name: h.name, m: h })),
   ];
 
@@ -343,7 +410,7 @@ function fromQueries(gsc) {
 export function buildActions(readiness, gsc) {
   if (!readiness && !gsc) return [];
   const items = [
-    ...SERVICES.flatMap((s) => forService(s.key, readiness?.measurements?.[s.key])),
+    ...AUDIT_SERVICES.flatMap((s) => forService(s.key, readiness?.measurements?.[s.key])),
     ...(readiness ? fromRobots(readiness) : []),
     ...fromQueries(gsc),
   ];

@@ -10,6 +10,7 @@
  * 상세 페이지 URL 출처가 서비스마다 다르다. 닷컴은 사이트맵에 기사가 있지만,
  * d라이브러리·DS스토어는 사이트맵에 상세가 거의 없어(각각 3건·0건) 검색에
  * 실제로 노출된 URL 을 GSC 에서 받아 쓴다. 그 편이 "팔아야 할 페이지"에 가깝다.
+ * 통합고객센터는 사이트맵이 아예 없어(404) GSC 노출분만으로 잰다.
  *
  * 사용법:
  *   GSC_SERVICE_ACCOUNT_KEY_FILE=~/.gcp/gsc-reader.json node scripts/collect-audit.mjs
@@ -100,12 +101,41 @@ const SERVICES = [
     },
     detailFromSitemap: (path) => /^\/product\//.test(path),
   },
+  {
+    key: 'help',
+    name: '통합고객센터',
+    origin: 'https://help.dongascience.com',
+    gscRegex: '^https?://help\\.dongascience\\.com/',
+    /**
+     * 추정이 아니라 전수다. 목록을 끝까지 넘겨 셌다 — FAQ 6개 분류 114문항
+     * (100100 28 · 100500 36 · 101100 14 · 100400 11 · 100900 16 · 101000 9)
+     * 과 공지사항 845건. 하위 분류(100101…)는 상위 분류가 전부 품고 있어
+     * 따로 더하지 않는다.
+     */
+    contentEstimate: {
+      value: 959,
+      source: 'FAQ 6개 분류 114문항 + 공지사항 845건 — 목록 113쪽 전수 집계 (2026-12-16)',
+    },
+    classify: (path) => {
+      if (/^\/contents\/view\/\d+/.test(path)) return 'detail';
+      if (/^\/contents\/list\/\d+/.test(path)) return 'list';
+      return 'other';
+    },
+    detailFromSitemap: (path) => /^\/contents\/view\/\d+/.test(path),
+    /**
+     * 같은 글이 `?page=59&per_page=1` 처럼 **질의만 다른 주소**로 여럿 색인돼
+     * 있다. 목록에서 몇 번째 쪽을 거쳐 들어갔는지가 주소에 남는 구조인데,
+     * canonical 이 없어 구글이 그 하나하나를 다른 페이지로 들고 있다.
+     * 그대로 표본에 넣으면 한 글을 여러 번 세게 되므로 질의를 떼고 묶는다.
+     */
+    normalize: (url) => url.split('?')[0],
+  },
 ];
 
 /**
  * robots.txt 만 보는 호스트.
  *
- * 집계 대상 세 서비스는 아니지만 같은 도메인이라 "봇 현황" 을 물으면 당연히
+ * 점검 대상 서비스는 아니지만 같은 도메인이라 "봇 현황" 을 물으면 당연히
  * 들어가야 한다 — **robots.txt 는 호스트마다 따로**라서, 닷컴의 허용 목록은
  * 여기에 적용되지 않는다. 실제로 지사탐은 전체 허용이라 닷컴과 정반대다.
  *
@@ -378,17 +408,33 @@ function isBoilerplate(body, groups) {
 function readRobots(res) {
   const valid = res.ok && looksLikeRobots(res.body);
   const groups = valid ? parseRobots(res.body) : [];
+
+  /*
+   * **파일이 없는 것은 전부 차단이 아니라 전부 허용이다.**
+   *
+   * 404·410 은 "규칙이 없다" 는 뜻이고, 규칙이 없으면 봇은 전부 통과한다.
+   * 구글 문서가 그렇게 적고 있다. 전에는 응답이 실패하면 봇 판정을 전부
+   * null 로 두었는데, 채점은 null 을 "허용 아님" 으로 읽어서 **아무것도 막지
+   * 않는 호스트가 전 봇 차단으로 찍혔다.**
+   *
+   * 5xx 는 같이 묶으면 안 된다. 구글은 일시적 5xx 를 **전부 차단**으로
+   * 해석하므로, 없음과 같은 칸에 넣으면 정반대로 보고하게 된다.
+   */
+  const absent = !res.ok && (res.status === 404 || res.status === 410);
+  const known = res.ok || absent;
+
   const bots = {};
-  for (const b of ALL_BOTS) bots[b.ua] = res.ok ? isAllowed(groups, b.ua) : null;
+  for (const b of ALL_BOTS) bots[b.ua] = known ? isAllowed(groups, b.ua) : null;
   return {
     groups,
     robots: {
       status: res.status,
       // 규칙이 없으면 봇은 전부 통과한다. 이유만 다르고 결과는 같다.
       valid,
+      absent,
       boilerplate: valid && isBoilerplate(res.body, groups),
       bots,
-      defaultAllow: res.ok ? isAllowed(groups, UNLISTED_UA) : null,
+      defaultAllow: known ? isAllowed(groups, UNLISTED_UA) : null,
       hasCatchAll: groups.some((g) => g.agents.includes('*')),
       namedAgents: [...new Set(groups.flatMap((g) => g.agents))].filter((a) => a !== '*'),
       // `Sitemap:` 은 그룹에 속하지 않는 독립 지시어라 파서가 버린다. 원문에서 센다.
@@ -401,7 +447,7 @@ function readRobots(res) {
   };
 }
 
-/** 세 서비스 밖 호스트 — robots.txt 만 받아 본다. 크롤도 채점도 하지 않는다. */
+/** 점검 대상 밖 호스트 — robots.txt 만 받아 본다. 크롤도 채점도 하지 않는다. */
 async function auditRobotsOnly(host) {
   const res = await get(`${host.origin}/robots.txt`);
   const { robots } = readRobots(res);
@@ -975,7 +1021,11 @@ async function auditService(svc, query) {
   );
 
   // 3. 상세 페이지 목록 — 사이트맵에 상세가 부족하면 GSC 노출 URL 로 채운다.
-  let detailUrls = [...new Set(detailFromSitemap)];
+  //
+  // 서비스가 normalize 를 주면 그걸로 묶는다. 한 글이 질의만 바꿔 여러 주소로
+  // 색인된 경우, 그대로 세면 표본이 그 글 쪽으로 기운다.
+  const normalize = svc.normalize ?? ((url) => url);
+  let detailUrls = [...new Set(detailFromSitemap.map(normalize))];
   let detailSource = '사이트맵';
   if (detailUrls.length < MAX_PAGES && query) {
     const rows = await query({
@@ -986,7 +1036,7 @@ async function auditService(svc, query) {
       rowLimit: 5000,
     });
     const fromGsc = rows
-      .map((r) => r.keys[0])
+      .map((r) => normalize(r.keys[0]))
       .filter((u) => {
         try {
           return svc.detailFromSitemap(new URL(u).pathname);
@@ -1270,17 +1320,21 @@ function buildRubric(measured) {
           15,
           true,
           (m) => {
+            // 사이트맵이 없으면 낭비도 0 이라 만점이 나온다. 제출한 것이 없어서
+            // 깨끗한 것을 잘한 것으로 세면 안 된다 — 잴 것이 없으면 0 이다.
+            if (!m.sitemap.ok) return 0;
             const waste =
               (m.sitemap.buckets.duplicate ?? 0) + (m.sitemap.buckets.search ?? 0);
             const r = share(waste, m.sitemap.total);
             return r < 0.1 ? 15 : r < 0.3 ? 8 : 0;
           },
           (m) => {
+            if (!m.sitemap.ok) return '사이트맵 없음 — 잴 대상이 없다';
             const waste =
               (m.sitemap.buckets.duplicate ?? 0) + (m.sitemap.buckets.search ?? 0);
             return `중복·검색결과 ${waste}/${m.sitemap.total} · ${(share(waste, m.sitemap.total) * 100).toFixed(1)}%`;
           },
-          '10% 미만 15 / 30% 미만 8 / 그 이상 0',
+          '10% 미만 15 / 30% 미만 8 / 그 이상 0 · 사이트맵 자체가 없으면 0',
         ),
         item(
           'canonical',
@@ -1315,7 +1369,8 @@ function buildRubric(measured) {
           true,
           (m) => (BOTS.search.every((ua) => m.robots.bots[ua]) ? 10 : 0),
           (m) =>
-            BOTS.search.map((ua) => `${ua} ${m.robots.bots[ua] ? '허용' : '차단'}`).join(' · '),
+            BOTS.search.map((ua) => `${ua} ${m.robots.bots[ua] ? '허용' : '차단'}`).join(' · ') +
+            (m.robots.absent ? ' · robots.txt 없음(규칙 없음 = 허용)' : ''),
           'Googlebot · Bingbot · Yeti 전부 허용 10',
         ),
       ],
@@ -1408,9 +1463,11 @@ function buildRubric(measured) {
           true,
           (m) => (m.robots.defaultAllow ? 25 : 0),
           (m) =>
-            m.robots.defaultAllow
-              ? `목록에 없는 봇도 통과${m.robots.hasCatchAll ? '' : ' · User-agent: * 그룹 없음'}`
-              : `허용 목록 밖 전부 차단 · 이름 적힌 ${m.robots.namedAgents.length}종만 통과`,
+            m.robots.absent
+              ? `robots.txt 없음(HTTP ${m.robots.status}) — 규칙이 없어 전부 통과. 열기로 정한 것이 아니라 정한 것이 없는 상태다`
+              : m.robots.defaultAllow
+                ? `목록에 없는 봇도 통과${m.robots.hasCatchAll ? '' : ' · User-agent: * 그룹 없음'}`
+                : `허용 목록 밖 전부 차단 · 이름 적힌 ${m.robots.namedAgents.length}종만 통과`,
           'User-agent: * 가 Allow 면 25 / Disallow 면 0 — 허용 목록으로 운영하면 새 봇은 기본 차단된다',
         ),
       ],

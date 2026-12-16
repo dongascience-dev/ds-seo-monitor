@@ -13,7 +13,7 @@ import { HeroTrend } from './components/Hero.jsx';
 import { Why } from './components/Why.jsx';
 import { AiSection, CountrySection } from './components/Ga4.jsx';
 import { Summary } from './components/Summary.jsx';
-import { SERVICES, fmtDate, fmtDateTime, nf } from './lib/format.js';
+import { AUDIT_SERVICES, SERVICES, fmtDate, fmtDateTime, nf } from './lib/format.js';
 
 /** 캐시 우회 — 수집 워크플로가 JSON 만 갈아끼우므로 빌드 해시가 바뀌지 않는다. */
 const load = (name) =>
@@ -194,7 +194,7 @@ export default function App() {
             <div className="dot" />
             <div>
               <h1>동아사이언스 SEO 모니터</h1>
-              <p className="sub">3개 서비스 · 주간 검색 유입과 사이트 점검</p>
+              <p className="sub">주간 검색 유입 3개 서비스 · 사이트 점검 4개 서비스</p>
             </div>
           </div>
           <div className="chips">
@@ -585,7 +585,7 @@ export default function App() {
                       <tr>
                         <th>축 · 항목</th>
                         <th className="n">배점</th>
-                        {SERVICES.map((s) => (
+                        {AUDIT_SERVICES.map((s) => (
                           <th className="n" key={s.key} style={{ color: s.hex }}>
                             {s.name}
                           </th>
@@ -598,7 +598,7 @@ export default function App() {
                           <tr style={{ background: 'var(--surface-2)' }}>
                             <td style={{ fontWeight: 800 }}>{axis.label}</td>
                             <td className="n">100</td>
-                            {SERVICES.map((s) => (
+                            {AUDIT_SERVICES.map((s) => (
                               <td className="n" key={s.key} style={{ color: s.hex, fontWeight: 800 }}>
                                 {Math.round(
                                   axis.items.reduce((a, i) => a + i.scores[s.key], 0) * 10,
@@ -620,18 +620,10 @@ export default function App() {
                                 <div style={{ fontSize: 'var(--t-sm)', color: 'var(--muted)' }}>{i.rule}</div>
                               </td>
                               <td className="n">{i.max}</td>
-                              {SERVICES.map((s) => (
+                              {AUDIT_SERVICES.map((s) => (
                                 <td className="n" key={s.key}>
                                   <div>{i.scores[s.key]}</div>
-                                  <div
-                                    style={{
-                                      fontSize: 'var(--t-xs)',
-                                      color: 'var(--muted)',
-                                      fontWeight: 500,
-                                    }}
-                                  >
-                                    {i.notes?.[s.key] ?? ''}
-                                  </div>
+                                  <div className="score-note">{i.notes?.[s.key] ?? ''}</div>
                                 </td>
                               ))}
                             </tr>
