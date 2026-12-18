@@ -170,7 +170,18 @@ const BOT_GROUPS = [
       { ua: 'Bingbot', role: '빙 검색 · 코파일럿', seo: true },
       { ua: 'Yeti', role: '네이버 검색', seo: true },
       { ua: 'Daumoa', role: '다음 검색' },
+      /*
+       * 다음은 토큰을 셋으로 나눠 쓴다. `Daumoa` 하나만 보면 나머지 둘의 처분을
+       * 읽지 못한다 — 허용 목록 방식에서는 적지 않은 토큰이 곧 차단이다.
+       */
+      { ua: 'Daum', role: '다음 수집(구 토큰)' },
+      { ua: 'Daumoa-image', role: '다음 이미지 검색' },
       { ua: 'Applebot', role: '시리 · 스포트라이트' },
+      /*
+       * 구글 쇼핑 전 서피스를 담당한다. 판매가 있는 호스트(DS스토어)에서는
+       * Googlebot 과 별개로 열려 있어야 하는데 목록에 없었다 (#12671).
+       */
+      { ua: 'Storebot-Google', role: '구글 쇼핑' },
     ],
   },
   {
@@ -187,6 +198,11 @@ const BOT_GROUPS = [
       { ua: 'Claude-User', role: 'Claude 실시간 조회' },
       { ua: 'PerplexityBot', role: 'Perplexity 색인', geo: 15 },
       { ua: 'Perplexity-User', role: 'Perplexity 실시간 조회' },
+      /*
+       * 메타 AI 가 사용자 요청을 받아 그때 가져가는 쪽이다. 학습 수집인
+       * `Meta-ExternalAgent` 와 토큰이 다르고 처분도 따로 적어야 한다.
+       */
+      { ua: 'Meta-ExternalFetcher', role: '메타 AI 실시간 조회' },
     ],
   },
   {
@@ -250,6 +266,7 @@ const BOT_GROUPS = [
       { ua: 'Twitterbot', role: 'X(트위터)' },
       { ua: 'kakaotalk-scrap', role: '카카오톡' },
       { ua: 'Slackbot-LinkExpanding', role: '슬랙' },
+      { ua: 'redditbot', role: '레딧' },
     ],
   },
 ];
