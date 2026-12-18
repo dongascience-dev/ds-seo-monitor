@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { AUDIT_SERVICES } from '../lib/format.js';
+import { AUDIT_SERVICES, expectFor } from '../lib/format.js';
 
 /**
  * robots.txt 현황 한 장.
@@ -21,20 +21,6 @@ import { AUDIT_SERVICES } from '../lib/format.js';
  * 상세 페이지 구조가 제각각이라 같은 잣대로 채점하면 숫자가 거짓말을 한다.
  */
 
-/**
- * 이 봇이 이 서비스에서 어떤 상태여야 하는가.
- *
- * 기대값은 전사 공통이 아니다. 닷컴은 학습봇 차단이 현행이지만 d라이브러리·
- * DS스토어는 전면 허용이 현행이고, 커머스는 전면 허용 자체가 권고다. 한 값을
- * 세 서비스에 들이대면 자기 문서대로 운영하는 쪽이 경고를 맞는다.
- *
- * 'pending' 은 "아직 정해지지 않았다" 이다. 허용도 차단도 틀린 것이 아니라서
- * 판정하지 않고, 결정을 기다리는 중이라는 사실만 알린다.
- */
-function expectFor(group, bot, serviceKey) {
-  return bot?.expectBy?.[serviceKey] ?? group.expectBy?.[serviceKey] ?? group.expect;
-}
-
 /** 결재를 기다리는 상태라면 그 사유. 봇별 사유가 그룹 사유보다 우선한다. */
 function pendingWhyFor(group, bot) {
   return bot?.pendingWhy ?? group.pendingWhy ?? null;
@@ -49,6 +35,11 @@ function verdict(allowed, expect) {
    * 「결재 대기」 뱃지와도 색이 끊긴다. 같은 상태는 같은 색으로 잇는다.
    */
   if (expect === 'pending') return { label: allowed ? '허용' : '차단', cls: 'pending' };
+  /*
+   * 'na' 는 이 서비스에 해당하지 않는 봇이다 — 열렸든 막혔든 맞고 틀림이 없다.
+   * 명단에는 사실 그대로 싣고 색으로 판정하지 않는다.
+   */
+  if (expect === 'na') return { label: allowed ? '허용' : '차단', cls: 'info' };
   const asExpected = expect === 'block' ? !allowed : allowed;
   return {
     label: allowed ? '허용' : '차단',
@@ -139,7 +130,7 @@ function findings(e, catalog) {
 
     const mismatched = g.bots.filter((b) => {
       const expect = expectFor(g, b, e.key);
-      if (expect === 'pending') return false;
+      if (expect !== 'allow' && expect !== 'block') return false;
       return expect === 'block' ? bots[b.ua] === true : bots[b.ua] === false;
     });
     if (mismatched.length === 0) continue;
@@ -547,18 +538,20 @@ export function RobotsSection({ readiness }) {
                           );
                         }
                         const only = kinds[0];
+                        // 'na' 만 남는 경우 — 이 그룹이 어느 호스트에도 해당하지 않는다.
+                        const cls =
+                          only === 'pending' ? 'pending' : only === 'block' ? 'warn' : only === 'na' ? 'info' : 'good';
+                        const label =
+                          only === 'pending'
+                            ? '결재 대기'
+                            : only === 'block'
+                              ? '차단이 정상'
+                              : only === 'na'
+                                ? '해당 없음'
+                                : '허용이 정상';
                         return (
-                          <span
-                            className={`pill ${
-                              only === 'pending' ? 'pending' : only === 'block' ? 'warn' : 'good'
-                            }`}
-                            style={{ marginLeft: 8 }}
-                          >
-                            {only === 'pending'
-                              ? '결재 대기'
-                              : only === 'block'
-                                ? '차단이 정상'
-                                : '허용이 정상'}
+                          <span className={`pill ${cls}`} style={{ marginLeft: 8 }}>
+                            {label}
                           </span>
                         );
                       })()}

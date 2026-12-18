@@ -1,4 +1,4 @@
-import { AUDIT_SERVICES, SERVICES, serviceName } from './format.js';
+import { AUDIT_SERVICES, SERVICES, expectFor, serviceName } from './format.js';
 
 /**
  * 측정값에서 할 일을 뽑는다.
@@ -330,6 +330,12 @@ function forService(key, m) {
  * 「열려야 하는데 막혔다」만 항목으로 만든다. 그 반대(학습 봇이 열려 있다)는
  * 서비스마다 기대가 달라 판단이 서지 않는다 — 현황 탭에서 보여 주는 것으로
  * 충분하고, 여기서 할 일로 못 박으면 결정되지 않은 정책을 기정사실로 만든다.
+ *
+ * **기대값은 봇별·호스트별로 본다.** 그룹의 `expect` 만 보면, 그 그룹에 한
+ * 서비스에만 해당하는 봇이 들어오는 순간 나머지 호스트에 고칠 것이 없는 할 일이
+ * 생긴다 — Storebot-Google(구글 쇼핑 전용)이 닷컴에서 막혀 있다고 「검색 노출
+ * 봇이 막혀 있습니다」를 띄우는 식이다. `expectFor` 가 `'na'` 와 `'pending'` 을
+ * 걸러 준다.
  */
 function fromRobots(readiness) {
   const out = [];
@@ -343,8 +349,9 @@ function fromRobots(readiness) {
     const bots = host.m?.robots?.bots;
     if (!bots) continue;
     for (const g of groups) {
-      if (g.expect !== 'allow') continue;
-      const blocked = g.bots.filter((b) => bots[b.ua] === false).map((b) => b.ua);
+      const blocked = g.bots
+        .filter((b) => expectFor(g, b, host.key) === 'allow' && bots[b.ua] === false)
+        .map((b) => b.ua);
       if (blocked.length === 0) continue;
       out.push({
         id: `${host.key}-robots-${g.key}`,

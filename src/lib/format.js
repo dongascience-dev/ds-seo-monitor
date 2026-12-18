@@ -82,3 +82,29 @@ export const fmtDateTime = (iso) => {
     timeZone: 'Asia/Seoul',
   }).format(d);
 };
+
+/**
+ * 이 봇이 이 서비스에서 어떤 상태여야 하는가.
+ *
+ * 기대값은 전사 공통이 아니다. 닷컴은 학습봇 차단이 현행이지만 d라이브러리·
+ * DS스토어는 전면 허용이 현행이고, 커머스는 전면 허용 자체가 권고다. 한 값을
+ * 세 서비스에 들이대면 자기 문서대로 운영하는 쪽이 경고를 맞는다.
+ *
+ * 돌려주는 값
+ *   'allow' 열려야 한다 · 'block' 막혀야 한다
+ *   'pending' 아직 정해지지 않았다 — 허용도 차단도 틀린 것이 아니다
+ *   'na' 이 서비스에는 **해당하지 않는다** — 기대 자체가 없다
+ *
+ * `appliesTo` 가 있으면 그 목록 밖의 호스트는 전부 `'na'` 다. 「해당 없음」을
+ * 봇별 `expectBy` 로 적으면 호스트가 하나 늘 때마다 빠뜨리게 된다 — 적는 쪽을
+ * 뒤집어, 해당하는 서비스만 적는다. (예: Storebot-Google 은 구글 쇼핑 전용이라
+ * 판매가 있는 DS스토어에만 해당한다. 닷컴·help 에서 막혀 있는 것은 정상이고,
+ * 이것을 「검색 노출 봇이 막혀 있습니다」로 띄우면 고칠 것이 없는 경보가 된다)
+ */
+export function expectFor(group, bot, serviceKey) {
+  if (bot?.appliesTo && !bot.appliesTo.includes(serviceKey)) return 'na';
+  return bot?.expectBy?.[serviceKey] ?? group?.expectBy?.[serviceKey] ?? group?.expect;
+}
+
+/** 기대값이 판정을 만드는가. 'pending' 과 'na' 는 맞고 틀림이 없다. */
+export const isJudged = (expect) => expect === 'allow' || expect === 'block';
