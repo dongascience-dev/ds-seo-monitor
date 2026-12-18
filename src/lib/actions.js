@@ -327,9 +327,12 @@ function forService(key, m) {
 /**
  * robots.txt 의 기대값과 실제가 어긋난 봇.
  *
- * 「열려야 하는데 막혔다」만 항목으로 만든다. 그 반대(학습 봇이 열려 있다)는
- * 서비스마다 기대가 달라 판단이 서지 않는다 — 현황 탭에서 보여 주는 것으로
- * 충분하고, 여기서 할 일로 못 박으면 결정되지 않은 정책을 기정사실로 만든다.
+ * 양쪽을 다 만든다 — 「열려야 하는데 막혔다」와 「막아야 하는데 열려 있다」.
+ *
+ * 뒤쪽은 2026-12-18 전까지 만들지 않았다. 학습 수집 허용이 서비스마다 갈려 있어
+ * 「할 일」로 못 박으면 결정되지 않은 정책을 기정사실로 만들기 때문이었다. 학습
+ * 수집 일괄 차단이 방침으로 확정돼 **열려 있는 것이 정책 위반**이 됐다.
+ * 'pending' 과 'na' 는 여전히 어느 쪽도 만들지 않는다.
  *
  * **기대값은 봇별·호스트별로 본다.** 그룹의 `expect` 만 보면, 그 그룹에 한
  * 서비스에만 해당하는 봇이 들어오는 순간 나머지 호스트에 고칠 것이 없는 할 일이
@@ -352,18 +355,43 @@ function fromRobots(readiness) {
       const blocked = g.bots
         .filter((b) => expectFor(g, b, host.key) === 'allow' && bots[b.ua] === false)
         .map((b) => b.ua);
-      if (blocked.length === 0) continue;
-      out.push({
-        id: `${host.key}-robots-${g.key}`,
-        service: host.key,
-        serviceName: host.name,
-        title: `${g.label} 봇이 막혀 있습니다`,
-        owner: OWNERS.fe,
-        level: g.key === 'search' ? LEVELS.high : LEVELS.mid,
-        evidence: blocked.join(' · '),
-        detail: g.why,
-        size: blocked.length,
-      });
+      if (blocked.length > 0) {
+        out.push({
+          id: `${host.key}-robots-${g.key}`,
+          service: host.key,
+          serviceName: host.name,
+          title: `${g.label} 봇이 막혀 있습니다`,
+          owner: OWNERS.fe,
+          level: g.key === 'search' ? LEVELS.high : LEVELS.mid,
+          evidence: blocked.join(' · '),
+          detail: g.why,
+          size: blocked.length,
+        });
+      }
+
+      /*
+       * 막아야 하는데 열려 있다. 지금은 학습 수집 그룹 하나뿐이다.
+       *
+       * `=== true` 로 본다. `null` 은 「못 쟀다」(robots.txt 응답 실패)이고,
+       * 못 잰 것을 위반으로 세면 서버가 한 번 흔들릴 때마다 전 서비스에 할 일이
+       * 생긴다.
+       */
+      const open = g.bots
+        .filter((b) => expectFor(g, b, host.key) === 'block' && bots[b.ua] === true)
+        .map((b) => b.ua);
+      if (open.length > 0) {
+        out.push({
+          id: `${host.key}-robots-${g.key}-open`,
+          service: host.key,
+          serviceName: host.name,
+          title: `${g.label} 봇이 열려 있습니다`,
+          owner: OWNERS.fe,
+          level: LEVELS.mid,
+          evidence: open.join(' · '),
+          detail: g.why,
+          size: open.length,
+        });
+      }
     }
   }
   return out;

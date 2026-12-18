@@ -198,12 +198,19 @@ const BOT_GROUPS = [
       '색인 봇과 실시간 조회 봇이 따로 있어 한쪽만 열면 반쪽이 된다.',
     expect: 'allow',
     bots: [
-      { ua: 'OAI-SearchBot', role: 'ChatGPT 검색 색인', geo: 15 },
-      { ua: 'ChatGPT-User', role: 'ChatGPT 실시간 조회', geo: 30 },
-      { ua: 'Claude-SearchBot', role: 'Claude 검색 색인', geo: 15 },
-      { ua: 'Claude-User', role: 'Claude 실시간 조회' },
-      { ua: 'PerplexityBot', role: 'Perplexity 색인', geo: 15 },
-      { ua: 'Perplexity-User', role: 'Perplexity 실시간 조회' },
+      /*
+       * 색인 3종과 조회 3종에 같은 배점을 준다 (각 10, 합 60).
+       *
+       * 전에는 ChatGPT-User 혼자 30 이었고 Claude-User · Perplexity-User 는
+       * 배점이 없었다. 그러면 ChatGPT 하나만 열어도 「실시간 조회」가 만점으로
+       * 읽힌다 — 실제로는 나머지 둘이 막혀 있는데도. 엔진을 차별할 근거가 없다.
+       */
+      { ua: 'OAI-SearchBot', role: 'ChatGPT 검색 색인', geo: 10 },
+      { ua: 'Claude-SearchBot', role: 'Claude 검색 색인', geo: 10 },
+      { ua: 'PerplexityBot', role: 'Perplexity 색인', geo: 10 },
+      { ua: 'ChatGPT-User', role: 'ChatGPT 실시간 조회', geo: 10 },
+      { ua: 'Claude-User', role: 'Claude 실시간 조회', geo: 10 },
+      { ua: 'Perplexity-User', role: 'Perplexity 실시간 조회', geo: 10 },
       /*
        * 메타 AI 가 사용자 요청을 받아 그때 가져가는 쪽이다. 학습 수집인
        * `Meta-ExternalAgent` 와 토큰이 다르고 처분도 따로 적어야 한다.
@@ -215,22 +222,14 @@ const BOT_GROUPS = [
     key: 'training',
     label: 'AI 학습 수집',
     why:
-      '모델 학습에 콘텐츠를 가져가는 봇. 기대값이 서비스마다 다르다 — ' +
-      '닷컴은 차단이 현행 설정이고, d라이브러리·DS스토어는 전면 허용이 현행이라 ' +
-      '차단이 곧 현행 변경이다. 전사 방침으로 정해진 것이 아니다.',
+      '모델 학습에 콘텐츠를 가져가는 봇. **전 서비스 일괄 차단이 회사 방침이다** ' +
+      '(2026-12-18 확정) — 저작권·콘텐츠 보호 판단이고, 열려 있으면 정책 위반이다.',
     /*
-     * 기본 기대값. 명시되지 않은 호스트에만 적용된다.
-     *
-     * 예전에는 이 한 줄을 세 서비스에 그대로 들이댔다. 그래서 전면 허용이
-     * **권고 사항**인 DS스토어가 자기 문서대로 운영하면서 「주의」를 맞았다.
-     * 닷컴의 현행 설정을 전사 방침으로 일반화한 것이 원인이다.
+     * 2026-12-18 이전에는 dl · store 를 'pending'(결재 대기)으로 두었다. 전면
+     * 허용이 현행이라 차단이 곧 현행 변경이었고, 작업자가 단독으로 정할 수 없는
+     * 콘텐츠 정책이었기 때문이다. 방침이 확정돼 예외를 전부 걷었다.
      */
     expect: 'block',
-    expectBy: { dl: 'pending', store: 'pending' },
-    // 카드 문장(합쇼체) 안에 그대로 들어가므로 문체를 맞춘다.
-    pendingWhy:
-      '현행이 전면 허용이라 차단이 곧 현행 변경입니다. 저작권·라이선싱이 걸린 ' +
-      '콘텐츠 정책 판단이라 작업자가 단독으로 정할 수 없습니다.',
     bots: [
       { ua: 'GPTBot', role: 'OpenAI 학습' },
       { ua: 'ClaudeBot', role: 'Anthropic 학습' },
@@ -243,16 +242,12 @@ const BOT_GROUPS = [
           '차단하면 Gemini 인용에서도 빠진다. 구글 검색 노출에는 영향 없다.',
       },
       { ua: 'Applebot-Extended', role: '애플 인텔리전스 학습' },
-      {
-        ua: 'Meta-ExternalAgent',
-        role: '메타 AI 학습',
-        // 닷컴에서만 열려 있다. 빠뜨린 것이 아니라 결정을 기다리는 중이다.
-        expectBy: { donga: 'pending' },
-        pendingWhy:
-          '닷컴에서 예전부터 허용돼 있었고, 빼는 것 자체가 학습 정책 결정이라 ' +
-          '현행을 유지한 상태입니다. 메타 공유 미리보기는 facebookexternalhit ' +
-          '이 담당하므로 이걸 빼도 미리보기는 영향받지 않습니다.',
-      },
+      /*
+       * 닷컴 허용 목록에 아직 남아 있다 — 2026-12-18 실측. 「결재 대기」로 두었던
+       * 항목인데 학습 일괄 차단이 확정돼 **정책 위반**으로 센다. 메타 공유
+       * 미리보기는 facebookexternalhit 이 담당하므로 빼도 미리보기는 그대로다.
+       */
+      { ua: 'Meta-ExternalAgent', role: '메타 AI 학습' },
       { ua: 'CCBot', role: 'Common Crawl 공개 말뭉치' },
       { ua: 'Bytespider', role: '바이트댄스 학습' },
       /*
@@ -285,6 +280,8 @@ const UNLISTED_UA = 'ds-seo-monitor-unlisted-probe';
 const BOTS = {
   search: ALL_BOTS.filter((b) => b.seo).map((b) => b.ua),
   geo: ALL_BOTS.filter((b) => b.geo),
+  /** 학습 수집 — 전 서비스 차단이 방침이라 채점 대상이다 (2026-12-18). */
+  training: ALL_BOTS.filter((b) => b.group === 'training').map((b) => b.ua),
 };
 
 // ── HTTP ────────────────────────────────────────────────────────────────────
@@ -1473,25 +1470,56 @@ function buildRubric(measured) {
           ),
         ),
         /*
-          이름을 아는 봇만 세면 "앞으로 나올 봇"이 점수에서 빠진다.
-          닷컴은 허용 목록 운영이라 ChatGPT-User 하나만 열어도 나머지 항목이
-          만점이 되는데, 구조는 그대로다 — Claude-User · Perplexity-User ·
-          다음 · 카카오톡, 그리고 내년에 나올 봇이 전부 막혀 있다.
-          그 구조를 점수에 넣어야 G1 과제("robots.txt 를 허용 목록에서
-          차단 목록으로 뒤집기")와 숫자가 어긋나지 않는다.
-        */
+         * 학습 수집 차단 — 「콘텐츠 활용 정책 준수」. (2026-12-18 방침 확정)
+         *
+         * 전에는 이 축에 배점이 없었다. 학습 허용이 서비스마다 갈려 있어 점수를
+         * 줄 근거가 없었기 때문이다. 전 서비스 일괄 차단으로 정해졌으므로 이제
+         * **열려 있는 것이 위반**이고, 위반은 점수에 보여야 한다.
+         *
+         * 전부 아니면 0 이 아니라 비율로 센다. 여덟 중 일곱을 막고 하나가 남은
+         * 상태(닷컴 Meta-ExternalAgent)와 하나도 안 막은 상태는 다르다.
+         */
         item(
-          '기본 정책',
+          '학습봇 차단',
           25,
           true,
-          (m) => (m.robots.defaultAllow ? 25 : 0),
+          (m) => round(share(BOTS.training.filter((ua) => m.robots.bots[ua] === false).length, BOTS.training.length) * 25),
+          (m) => {
+            const open = BOTS.training.filter((ua) => m.robots.bots[ua] !== false);
+            return open.length === 0
+              ? `학습 수집 ${BOTS.training.length}종 전부 차단`
+              : `${open.length}종이 열려 있다 — ${open.join(' · ')}`;
+          },
+          '학습 수집봇 차단 비율 × 25 — 전 서비스 일괄 차단이 방침이다 (2026-12-18)',
+        ),
+        /*
+         * 화이트리스트 운영 — 「정책 관리」.
+         *
+         * **판정을 뒤집었다. (2026-12-18)** 전에는 `User-agent: *` 가 Allow 면
+         * 25점이었다. 기본 허용이 많이 열어 두는 것이고 GEO 는 「가져갈 수 있는가」
+         * 를 보는 축이라는 이유였는데, 회사 방침이 **기본 차단 + 화이트리스트**로
+         * 확정돼 정반대가 됐다. 그대로 두면 방침대로 적용한 서비스가 점수를 잃어,
+         * 비개발자에게 「최적화했더니 성과가 나빠졌다」로 읽힌다.
+         *
+         * 열어야 할 AI 봇이 실제로 열려 있는지는 위 여섯 항목이 따로 센다. 그래서
+         * 이 항목은 「많이 열었나」가 아니라 「정한 대로 운영하나」만 본다.
+         *
+         * 확장성 리스크(새 AI 검색봇이 기본 차단된다)는 감점하지 않는다 — 방침의
+         * 결과이지 결함이 아니다. 대신 봇 탭에 사실로 적고, 새 봇이 나오면 목록에
+         * 더하는 것이 운영 과제다.
+         */
+        item(
+          '화이트리스트 운영',
+          15,
+          true,
+          (m) => (m.robots.absent || m.robots.defaultAllow ? 0 : 15),
           (m) =>
             m.robots.absent
-              ? `robots.txt 없음(HTTP ${m.robots.status}) — 규칙이 없어 전부 통과. 열기로 정한 것이 아니라 정한 것이 없는 상태다`
+              ? `robots.txt 없음(HTTP ${m.robots.status}) — 규칙이 없어 전부 통과. 정한 것이 없는 상태다`
               : m.robots.defaultAllow
-                ? `목록에 없는 봇도 통과${m.robots.hasCatchAll ? '' : ' · User-agent: * 그룹 없음'}`
-                : `허용 목록 밖 전부 차단 · 이름 적힌 ${m.robots.namedAgents.length}종만 통과`,
-          'User-agent: * 가 Allow 면 25 / Disallow 면 0 — 허용 목록으로 운영하면 새 봇은 기본 차단된다',
+                ? `기본 허용 — 목록에 없는 봇도 통과${m.robots.hasCatchAll ? '' : ' · User-agent: * 그룹 없음'}`
+                : `기본 차단 · 이름 적힌 ${m.robots.namedAgents.length}종만 통과`,
+          'User-agent: * 가 Disallow 면 15 / Allow 거나 robots.txt 가 없으면 0',
         ),
       ],
     },
