@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T01:51:25.953Z",
+  "generatedAt": "2026-12-22T23:57:15.417Z",
   "property": "properties/528374870",
   "dataThrough": "2026-12-20",
   "periods": {
@@ -313,7 +313,7 @@
         "current": {
           "Direct": 197241,
           "Organic Search": 87174,
-          "Unassigned": 7204,
+          "Unassigned": 7221,
           "Referral": 6392,
           "AI Assistant": 1434,
           "Organic Social": 1013,
