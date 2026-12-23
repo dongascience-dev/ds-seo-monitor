@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-22T23:57:15.417Z",
+  "generatedAt": "2026-12-23T23:50:57.959Z",
   "property": "properties/528374870",
-  "dataThrough": "2026-12-20",
+  "dataThrough": "2026-12-21",
   "periods": {
     "current": {
-      "start": "2026-12-14",
-      "end": "2026-12-20",
-      "days": 7
+      "start": "2026-12-21",
+      "end": "2026-12-21",
+      "days": 1
     },
     "previous": {
-      "start": "2026-12-07",
-      "end": "2026-12-13",
-      "days": 7
+      "start": "2026-12-14",
+      "end": "2026-12-14",
+      "days": 1
     }
   },
   "services": {
@@ -24,408 +24,403 @@
         "dongascience.com"
       ],
       "sessions": {
-        "current": 306763,
-        "previous": 275111
+        "current": 39241,
+        "previous": 40514
       },
       "countries": [
         {
           "country": "South Korea",
-          "sessions": 225512,
-          "users": 190747,
-          "views": 260724,
-          "viewsPerSession": 1.16,
-          "prevSessions": 196492,
-          "deltaSessions": 29020,
-          "usersPerSession": 0.846,
+          "sessions": 27491,
+          "users": 24540,
+          "views": 33136,
+          "viewsPerSession": 1.21,
+          "prevSessions": 29320,
+          "deltaSessions": -1829,
+          "usersPerSession": 0.893,
           "suspicious": false
         },
         {
           "country": "China",
-          "sessions": 29122,
-          "users": 28782,
-          "views": 23064,
-          "viewsPerSession": 0.79,
-          "prevSessions": 29942,
-          "deltaSessions": -820,
-          "usersPerSession": 0.988,
-          "suspicious": true
-        },
-        {
-          "country": "United States",
-          "sessions": 17914,
-          "users": 16978,
-          "views": 19383,
-          "viewsPerSession": 1.08,
-          "prevSessions": 16270,
-          "deltaSessions": 1644,
-          "usersPerSession": 0.948,
-          "suspicious": false
-        },
-        {
-          "country": "Singapore",
-          "sessions": 4963,
-          "users": 4899,
-          "views": 4910,
-          "viewsPerSession": 0.99,
-          "prevSessions": 5615,
-          "deltaSessions": -652,
-          "usersPerSession": 0.987,
-          "suspicious": true
-        },
-        {
-          "country": "Brazil",
-          "sessions": 3048,
-          "users": 3009,
-          "views": 1476,
-          "viewsPerSession": 0.48,
-          "prevSessions": 2621,
-          "deltaSessions": 427,
-          "usersPerSession": 0.987,
-          "suspicious": true
-        },
-        {
-          "country": "Canada",
-          "sessions": 1884,
-          "users": 1674,
-          "views": 2010,
-          "viewsPerSession": 1.07,
-          "prevSessions": 2204,
-          "deltaSessions": -320,
-          "usersPerSession": 0.889,
-          "suspicious": false
-        },
-        {
-          "country": "United Kingdom",
-          "sessions": 1830,
-          "users": 1751,
-          "views": 1759,
-          "viewsPerSession": 0.96,
-          "prevSessions": 1508,
-          "deltaSessions": 322,
-          "usersPerSession": 0.957,
-          "suspicious": false
-        },
-        {
-          "country": "Japan",
-          "sessions": 1808,
-          "users": 1630,
-          "views": 1995,
-          "viewsPerSession": 1.1,
-          "prevSessions": 1583,
-          "deltaSessions": 225,
-          "usersPerSession": 0.902,
-          "suspicious": false
-        },
-        {
-          "country": "Germany",
-          "sessions": 1231,
-          "users": 1154,
-          "views": 1215,
-          "viewsPerSession": 0.99,
-          "prevSessions": 1020,
-          "deltaSessions": 211,
-          "usersPerSession": 0.937,
-          "suspicious": false
-        },
-        {
-          "country": "Argentina",
-          "sessions": 1113,
-          "users": 1100,
-          "views": 444,
-          "viewsPerSession": 0.4,
-          "prevSessions": 918,
-          "deltaSessions": 195,
-          "usersPerSession": 0.988,
-          "suspicious": true
-        },
-        {
-          "country": "India",
-          "sessions": 949,
-          "users": 880,
-          "views": 788,
-          "viewsPerSession": 0.83,
-          "prevSessions": 921,
-          "deltaSessions": 28,
-          "usersPerSession": 0.927,
-          "suspicious": false
-        },
-        {
-          "country": "Indonesia",
-          "sessions": 938,
-          "users": 907,
-          "views": 834,
-          "viewsPerSession": 0.89,
-          "prevSessions": 613,
-          "deltaSessions": 325,
-          "usersPerSession": 0.967,
-          "suspicious": false
-        },
-        {
-          "country": "Vietnam",
-          "sessions": 926,
-          "users": 860,
-          "views": 857,
-          "viewsPerSession": 0.93,
-          "prevSessions": 853,
-          "deltaSessions": 73,
-          "usersPerSession": 0.929,
-          "suspicious": false
-        },
-        {
-          "country": "Australia",
-          "sessions": 758,
-          "users": 683,
-          "views": 792,
-          "viewsPerSession": 1.04,
-          "prevSessions": 964,
-          "deltaSessions": -206,
-          "usersPerSession": 0.901,
-          "suspicious": false
-        },
-        {
-          "country": "Pakistan",
-          "sessions": 753,
-          "users": 752,
-          "views": 311,
-          "viewsPerSession": 0.41,
-          "prevSessions": 569,
-          "deltaSessions": 184,
+          "sessions": 5116,
+          "users": 5109,
+          "views": 3813,
+          "viewsPerSession": 0.75,
+          "prevSessions": 4760,
+          "deltaSessions": 356,
           "usersPerSession": 0.999,
           "suspicious": true
         },
         {
-          "country": "Hong Kong",
-          "sessions": 701,
-          "users": 677,
-          "views": 578,
-          "viewsPerSession": 0.82,
-          "prevSessions": 482,
-          "deltaSessions": 219,
+          "country": "United States",
+          "sessions": 2158,
+          "users": 2086,
+          "views": 2279,
+          "viewsPerSession": 1.06,
+          "prevSessions": 2161,
+          "deltaSessions": -3,
+          "usersPerSession": 0.967,
+          "suspicious": false
+        },
+        {
+          "country": "Singapore",
+          "sessions": 556,
+          "users": 551,
+          "views": 515,
+          "viewsPerSession": 0.93,
+          "prevSessions": 572,
+          "deltaSessions": -16,
+          "usersPerSession": 0.991,
+          "suspicious": true
+        },
+        {
+          "country": "Brazil",
+          "sessions": 389,
+          "users": 388,
+          "views": 212,
+          "viewsPerSession": 0.54,
+          "prevSessions": 392,
+          "deltaSessions": -3,
+          "usersPerSession": 0.997,
+          "suspicious": false
+        },
+        {
+          "country": "Japan",
+          "sessions": 275,
+          "users": 254,
+          "views": 323,
+          "viewsPerSession": 1.17,
+          "prevSessions": 222,
+          "deltaSessions": 53,
+          "usersPerSession": 0.924,
+          "suspicious": false
+        },
+        {
+          "country": "Canada",
+          "sessions": 242,
+          "users": 237,
+          "views": 268,
+          "viewsPerSession": 1.11,
+          "prevSessions": 259,
+          "deltaSessions": -17,
+          "usersPerSession": 0.979,
+          "suspicious": false
+        },
+        {
+          "country": "Germany",
+          "sessions": 192,
+          "users": 189,
+          "views": 186,
+          "viewsPerSession": 0.97,
+          "prevSessions": 114,
+          "deltaSessions": 78,
+          "usersPerSession": 0.984,
+          "suspicious": false
+        },
+        {
+          "country": "United Kingdom",
+          "sessions": 178,
+          "users": 172,
+          "views": 195,
+          "viewsPerSession": 1.1,
+          "prevSessions": 189,
+          "deltaSessions": -11,
           "usersPerSession": 0.966,
           "suspicious": false
         },
         {
+          "country": "Argentina",
+          "sessions": 150,
+          "users": 150,
+          "views": 74,
+          "viewsPerSession": 0.49,
+          "prevSessions": 133,
+          "deltaSessions": 17,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Australia",
+          "sessions": 135,
+          "users": 125,
+          "views": 140,
+          "viewsPerSession": 1.04,
+          "prevSessions": 133,
+          "deltaSessions": 2,
+          "usersPerSession": 0.926,
+          "suspicious": false
+        },
+        {
+          "country": "India",
+          "sessions": 130,
+          "users": 122,
+          "views": 131,
+          "viewsPerSession": 1.01,
+          "prevSessions": 133,
+          "deltaSessions": -3,
+          "usersPerSession": 0.938,
+          "suspicious": false
+        },
+        {
+          "country": "Pakistan",
+          "sessions": 125,
+          "users": 125,
+          "views": 55,
+          "viewsPerSession": 0.44,
+          "prevSessions": 82,
+          "deltaSessions": 43,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Vietnam",
+          "sessions": 102,
+          "users": 96,
+          "views": 96,
+          "viewsPerSession": 0.94,
+          "prevSessions": 117,
+          "deltaSessions": -15,
+          "usersPerSession": 0.941,
+          "suspicious": false
+        },
+        {
+          "country": "Indonesia",
+          "sessions": 87,
+          "users": 85,
+          "views": 79,
+          "viewsPerSession": 0.91,
+          "prevSessions": 95,
+          "deltaSessions": -8,
+          "usersPerSession": 0.977,
+          "suspicious": false
+        },
+        {
           "country": "Russia",
-          "sessions": 693,
-          "users": 679,
-          "views": 296,
-          "viewsPerSession": 0.43,
-          "prevSessions": 544,
-          "deltaSessions": 149,
-          "usersPerSession": 0.98,
+          "sessions": 83,
+          "users": 82,
+          "views": 42,
+          "viewsPerSession": 0.51,
+          "prevSessions": 73,
+          "deltaSessions": 10,
+          "usersPerSession": 0.988,
           "suspicious": false
         },
         {
           "country": "Bangladesh",
-          "sessions": 689,
-          "users": 685,
-          "views": 341,
-          "viewsPerSession": 0.49,
-          "prevSessions": 627,
-          "deltaSessions": 62,
-          "usersPerSession": 0.994,
-          "suspicious": true
-        },
-        {
-          "country": "Malaysia",
-          "sessions": 573,
-          "users": 525,
-          "views": 513,
-          "viewsPerSession": 0.9,
-          "prevSessions": 387,
-          "deltaSessions": 186,
-          "usersPerSession": 0.916,
-          "suspicious": false
-        },
-        {
-          "country": "Mexico",
-          "sessions": 561,
-          "users": 543,
-          "views": 301,
-          "viewsPerSession": 0.54,
-          "prevSessions": 560,
+          "sessions": 81,
+          "users": 81,
+          "views": 50,
+          "viewsPerSession": 0.62,
+          "prevSessions": 80,
           "deltaSessions": 1,
-          "usersPerSession": 0.968,
+          "usersPerSession": 1,
           "suspicious": false
         },
         {
           "country": "Colombia",
-          "sessions": 551,
-          "users": 548,
-          "views": 227,
-          "viewsPerSession": 0.41,
-          "prevSessions": 513,
-          "deltaSessions": 38,
-          "usersPerSession": 0.995,
-          "suspicious": true
+          "sessions": 80,
+          "users": 79,
+          "views": 46,
+          "viewsPerSession": 0.57,
+          "prevSessions": 73,
+          "deltaSessions": 7,
+          "usersPerSession": 0.988,
+          "suspicious": false
         },
         {
           "country": "Philippines",
-          "sessions": 544,
-          "users": 499,
-          "views": 472,
-          "viewsPerSession": 0.87,
-          "prevSessions": 502,
-          "deltaSessions": 42,
-          "usersPerSession": 0.917,
+          "sessions": 77,
+          "users": 74,
+          "views": 69,
+          "viewsPerSession": 0.9,
+          "prevSessions": 73,
+          "deltaSessions": 4,
+          "usersPerSession": 0.961,
           "suspicious": false
         },
         {
           "country": "Morocco",
-          "sessions": 456,
-          "users": 453,
-          "views": 166,
-          "viewsPerSession": 0.36,
-          "prevSessions": 430,
-          "deltaSessions": 26,
-          "usersPerSession": 0.993,
+          "sessions": 76,
+          "users": 76,
+          "views": 33,
+          "viewsPerSession": 0.43,
+          "prevSessions": 54,
+          "deltaSessions": 22,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Malaysia",
+          "sessions": 63,
+          "users": 62,
+          "views": 56,
+          "viewsPerSession": 0.89,
+          "prevSessions": 62,
+          "deltaSessions": 1,
+          "usersPerSession": 0.984,
+          "suspicious": false
+        },
+        {
+          "country": "Mexico",
+          "sessions": 62,
+          "users": 62,
+          "views": 31,
+          "viewsPerSession": 0.5,
+          "prevSessions": 65,
+          "deltaSessions": -3,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Türkiye",
+          "sessions": 59,
+          "users": 58,
+          "views": 49,
+          "viewsPerSession": 0.83,
+          "prevSessions": 37,
+          "deltaSessions": 22,
+          "usersPerSession": 0.983,
+          "suspicious": false
+        },
+        {
+          "country": "New Zealand",
+          "sessions": 52,
+          "users": 49,
+          "views": 53,
+          "viewsPerSession": 1.02,
+          "prevSessions": 40,
+          "deltaSessions": 12,
+          "usersPerSession": 0.942,
           "suspicious": false
         },
         {
           "country": "South Africa",
-          "sessions": 404,
-          "users": 398,
-          "views": 177,
+          "sessions": 45,
+          "users": 45,
+          "views": 20,
           "viewsPerSession": 0.44,
-          "prevSessions": 344,
-          "deltaSessions": 60,
-          "usersPerSession": 0.985,
-          "suspicious": false
-        },
-        {
-          "country": "France",
-          "sessions": 386,
-          "users": 351,
-          "views": 337,
-          "viewsPerSession": 0.87,
-          "prevSessions": 453,
-          "deltaSessions": -67,
-          "usersPerSession": 0.909,
+          "prevSessions": 49,
+          "deltaSessions": -4,
+          "usersPerSession": 1,
           "suspicious": false
         }
       ],
-      "countryCount": 180,
+      "countryCount": 139,
       "unknownCountry": {
-        "current": 306,
-        "previous": 216
+        "current": 0,
+        "previous": 102
       },
       "channels": {
         "current": {
-          "Direct": 197241,
-          "Organic Search": 87174,
-          "Unassigned": 7221,
-          "Referral": 6392,
-          "AI Assistant": 1434,
-          "Organic Social": 1013,
-          "Paid Search": 204,
-          "Display": 169,
-          "Paid Other": 70,
-          "SMS": 52,
-          "Cross-network": 15,
-          "Email": 8,
-          "Organic Shopping": 3,
+          "Direct": 22225,
+          "Organic Search": 11997,
+          "Unassigned": 1577,
+          "Referral": 1142,
+          "AI Assistant": 344,
+          "Organic Social": 150,
+          "Paid Search": 44,
+          "Display": 21,
+          "Paid Other": 8,
+          "SMS": 5,
+          "Cross-network": 2,
           "Organic Video": 1
         },
         "previous": {
-          "Direct": 164086,
-          "Organic Search": 87290,
-          "Referral": 6665,
-          "Unassigned": 5796,
-          "Organic Social": 1465,
-          "AI Assistant": 1062,
-          "Paid Search": 192,
-          "Display": 129,
-          "Paid Other": 69,
-          "SMS": 47,
-          "Cross-network": 16,
-          "Email": 12,
-          "Organic Video": 2,
-          "Organic Shopping": 1,
-          "Paid Shopping": 1
+          "Direct": 25861,
+          "Organic Search": 11471,
+          "Unassigned": 1367,
+          "Referral": 986,
+          "AI Assistant": 174,
+          "Organic Social": 100,
+          "Display": 29,
+          "Paid Search": 22,
+          "Paid Other": 9,
+          "SMS": 4,
+          "Cross-network": 3,
+          "Organic Video": 1
         }
       },
       "ai": {
         "channel": "AI Assistant",
-        "current": 1434,
-        "previous": 1062,
-        "organicCurrent": 87174,
-        "organicPrevious": 87290,
+        "current": 344,
+        "previous": 174,
+        "organicCurrent": 11997,
+        "organicPrevious": 11471,
         "engines": [
           {
             "engine": "ChatGPT",
-            "sessions": 1327,
-            "prevSessions": 926
-          },
-          {
-            "engine": "Gemini",
-            "sessions": 59,
-            "prevSessions": 61
+            "sessions": 328,
+            "prevSessions": 164
           },
           {
             "engine": "Perplexity",
-            "sessions": 48,
-            "prevSessions": 76
+            "sessions": 10,
+            "prevSessions": 4
+          },
+          {
+            "engine": "Gemini",
+            "sessions": 6,
+            "prevSessions": 6
           }
         ],
         "landingPages": [
           {
             "path": "/",
             "url": "https://www.dongascience.com/",
-            "sessions": 76,
-            "prevSessions": 53
-          },
-          {
-            "path": "/ko/news/81437",
-            "url": "https://www.dongascience.com/ko/news/81437",
-            "sessions": 19,
-            "prevSessions": 0
-          },
-          {
-            "path": "/ko/news/81345",
-            "url": "https://www.dongascience.com/ko/news/81345",
-            "sessions": 13,
-            "prevSessions": 0
-          },
-          {
-            "path": "/ko",
-            "url": "https://www.dongascience.com/ko",
-            "sessions": 12,
-            "prevSessions": 13
-          },
-          {
-            "path": "/en/news/81437",
-            "url": "https://www.dongascience.com/en/news/81437",
-            "sessions": 10,
-            "prevSessions": 0
-          },
-          {
-            "path": "/ko/news/81365",
-            "url": "https://www.dongascience.com/ko/news/81365",
-            "sessions": 9,
-            "prevSessions": 0
-          },
-          {
-            "path": "/ko/news/59296",
-            "url": "https://www.dongascience.com/ko/news/59296",
             "sessions": 7,
+            "prevSessions": 15
+          },
+          {
+            "path": "/ko/news/40455",
+            "url": "https://www.dongascience.com/ko/news/40455",
+            "sessions": 4,
             "prevSessions": 0
           },
           {
-            "path": "/news/61804",
-            "url": "https://www.dongascience.com/news/61804",
-            "sessions": 7,
+            "path": "/ko/news/12744",
+            "url": "https://www.dongascience.com/ko/news/12744",
+            "sessions": 3,
             "prevSessions": 0
           },
           {
-            "path": "/en",
-            "url": "https://www.dongascience.com/en",
-            "sessions": 6,
-            "prevSessions": 5
+            "path": "/ko/news/19897",
+            "url": "https://www.dongascience.com/ko/news/19897",
+            "sessions": 3,
+            "prevSessions": 0
           },
           {
-            "path": "/en/news/80671",
-            "url": "https://www.dongascience.com/en/news/80671",
-            "sessions": 6,
+            "path": "/ko/news/49869",
+            "url": "https://www.dongascience.com/ko/news/49869",
+            "sessions": 3,
+            "prevSessions": 0
+          },
+          {
+            "path": "/ko/news/64948",
+            "url": "https://www.dongascience.com/ko/news/64948",
+            "sessions": 3,
+            "prevSessions": 0
+          },
+          {
+            "path": "/ko/news/80376",
+            "url": "https://www.dongascience.com/ko/news/80376",
+            "sessions": 3,
+            "prevSessions": 0
+          },
+          {
+            "path": "/ko/news/81493",
+            "url": "https://www.dongascience.com/ko/news/81493",
+            "sessions": 3,
+            "prevSessions": 0
+          },
+          {
+            "path": "/news/64874",
+            "url": "https://www.dongascience.com/news/64874",
+            "sessions": 3,
+            "prevSessions": 0
+          },
+          {
+            "path": "/news/70683",
+            "url": "https://www.dongascience.com/news/70683",
+            "sessions": 3,
             "prevSessions": 0
           }
         ]
@@ -437,405 +432,400 @@
         "dl.dongascience.com"
       ],
       "sessions": {
-        "current": 11985,
-        "previous": 17163
+        "current": 2208,
+        "previous": 1292
       },
       "countries": [
         {
           "country": "South Korea",
-          "sessions": 8830,
-          "users": 6662,
-          "views": 39981,
-          "viewsPerSession": 4.53,
-          "prevSessions": 7426,
-          "deltaSessions": 1404,
-          "usersPerSession": 0.754,
+          "sessions": 1606,
+          "users": 1467,
+          "views": 6207,
+          "viewsPerSession": 3.86,
+          "prevSessions": 984,
+          "deltaSessions": 622,
+          "usersPerSession": 0.913,
           "suspicious": false
         },
         {
           "country": "Singapore",
-          "sessions": 1957,
-          "users": 1956,
-          "views": 1941,
-          "viewsPerSession": 0.99,
-          "prevSessions": 1580,
-          "deltaSessions": 377,
-          "usersPerSession": 0.999,
-          "suspicious": true
+          "sessions": 399,
+          "users": 399,
+          "views": 391,
+          "viewsPerSession": 0.98,
+          "prevSessions": 200,
+          "deltaSessions": 199,
+          "usersPerSession": 1,
+          "suspicious": false
         },
         {
           "country": "United States",
-          "sessions": 798,
-          "users": 794,
-          "views": 978,
-          "viewsPerSession": 1.23,
-          "prevSessions": 579,
-          "deltaSessions": 219,
-          "usersPerSession": 0.995,
+          "sessions": 146,
+          "users": 145,
+          "views": 166,
+          "viewsPerSession": 1.14,
+          "prevSessions": 74,
+          "deltaSessions": 72,
+          "usersPerSession": 0.993,
           "suspicious": false
         },
         {
           "country": "China",
-          "sessions": 101,
-          "users": 101,
-          "views": 93,
-          "viewsPerSession": 0.92,
-          "prevSessions": 156,
-          "deltaSessions": -55,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "United Kingdom",
-          "sessions": 53,
-          "users": 53,
-          "views": 54,
-          "viewsPerSession": 1.02,
-          "prevSessions": 16,
-          "deltaSessions": 37,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "Germany",
-          "sessions": 49,
-          "users": 49,
-          "views": 50,
-          "viewsPerSession": 1.02,
-          "prevSessions": 14,
-          "deltaSessions": 35,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "Japan",
-          "sessions": 34,
-          "users": 31,
-          "views": 64,
-          "viewsPerSession": 1.88,
-          "prevSessions": 13,
-          "deltaSessions": 21,
-          "usersPerSession": 0.912,
-          "suspicious": false
-        },
-        {
-          "country": "Hong Kong",
           "sessions": 21,
           "users": 21,
-          "views": 21,
-          "viewsPerSession": 1,
-          "prevSessions": 39,
-          "deltaSessions": -18,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "France",
-          "sessions": 20,
-          "users": 20,
-          "views": 20,
-          "viewsPerSession": 1,
-          "prevSessions": 18,
+          "views": 24,
+          "viewsPerSession": 1.14,
+          "prevSessions": 19,
           "deltaSessions": 2,
           "usersPerSession": 1,
           "suspicious": false
         },
         {
-          "country": "Netherlands",
-          "sessions": 14,
-          "users": 14,
-          "views": 14,
+          "country": "United Kingdom",
+          "sessions": 6,
+          "users": 6,
+          "views": 6,
           "viewsPerSession": 1,
-          "prevSessions": 11,
-          "deltaSessions": 3,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "Brazil",
-          "sessions": 9,
-          "users": 9,
-          "views": 8,
-          "viewsPerSession": 0.89,
-          "prevSessions": 1633,
-          "deltaSessions": -1624,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "India",
-          "sessions": 9,
-          "users": 9,
-          "views": 9,
-          "viewsPerSession": 1,
-          "prevSessions": 209,
-          "deltaSessions": -200,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "Poland",
-          "sessions": 9,
-          "users": 9,
-          "views": 11,
-          "viewsPerSession": 1.22,
-          "prevSessions": 0,
-          "deltaSessions": 9,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "Canada",
-          "sessions": 7,
-          "users": 7,
-          "views": 8,
-          "viewsPerSession": 1.14,
-          "prevSessions": 18,
-          "deltaSessions": -11,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "Ireland",
-          "sessions": 5,
-          "users": 5,
-          "views": 5,
-          "viewsPerSession": 1,
-          "prevSessions": 11,
-          "deltaSessions": -6,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "Philippines",
-          "sessions": 5,
-          "users": 3,
-          "views": 5,
-          "viewsPerSession": 1,
-          "prevSessions": 68,
-          "deltaSessions": -63,
-          "usersPerSession": 0.6,
-          "suspicious": false
-        },
-        {
-          "country": "Romania",
-          "sessions": 5,
-          "users": 5,
-          "views": 5,
-          "viewsPerSession": 1,
-          "prevSessions": 1,
+          "prevSessions": 2,
           "deltaSessions": 4,
           "usersPerSession": 1,
           "suspicious": false
         },
         {
-          "country": "Vietnam",
-          "sessions": 5,
-          "users": 5,
-          "views": 11,
-          "viewsPerSession": 2.2,
-          "prevSessions": 183,
-          "deltaSessions": -178,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "Indonesia",
-          "sessions": 4,
-          "users": 4,
-          "views": 51,
-          "viewsPerSession": 12.75,
-          "prevSessions": 61,
-          "deltaSessions": -57,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "Malaysia",
-          "sessions": 4,
-          "users": 4,
-          "views": 12,
-          "viewsPerSession": 3,
-          "prevSessions": 50,
-          "deltaSessions": -46,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "Australia",
-          "sessions": 3,
-          "users": 2,
-          "views": 2,
-          "viewsPerSession": 0.67,
-          "prevSessions": 21,
-          "deltaSessions": -18,
-          "usersPerSession": 0.667,
-          "suspicious": false
-        },
-        {
-          "country": "Austria",
-          "sessions": 3,
-          "users": 3,
-          "views": 15,
-          "viewsPerSession": 5,
-          "prevSessions": 3,
-          "deltaSessions": 0,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "Italy",
+          "country": "Hong Kong",
           "sessions": 3,
           "users": 3,
           "views": 3,
           "viewsPerSession": 1,
-          "prevSessions": 2,
+          "prevSessions": 0,
+          "deltaSessions": 3,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Japan",
+          "sessions": 3,
+          "users": 3,
+          "views": 4,
+          "viewsPerSession": 1.33,
+          "prevSessions": 4,
+          "deltaSessions": -1,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Brazil",
+          "sessions": 2,
+          "users": 2,
+          "views": 2,
+          "viewsPerSession": 1,
+          "prevSessions": 0,
+          "deltaSessions": 2,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "France",
+          "sessions": 2,
+          "users": 2,
+          "views": 2,
+          "viewsPerSession": 1,
+          "prevSessions": 0,
+          "deltaSessions": 2,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Germany",
+          "sessions": 2,
+          "users": 2,
+          "views": 2,
+          "viewsPerSession": 1,
+          "prevSessions": 1,
           "deltaSessions": 1,
           "usersPerSession": 1,
           "suspicious": false
         },
         {
-          "country": "Russia",
-          "sessions": 3,
-          "users": 3,
-          "views": 3,
+          "country": "Malaysia",
+          "sessions": 2,
+          "users": 1,
+          "views": 11,
+          "viewsPerSession": 5.5,
+          "prevSessions": 0,
+          "deltaSessions": 2,
+          "usersPerSession": 0.5,
+          "suspicious": false
+        },
+        {
+          "country": "Vietnam",
+          "sessions": 2,
+          "users": 2,
+          "views": 2,
           "viewsPerSession": 1,
-          "prevSessions": 426,
-          "deltaSessions": -423,
+          "prevSessions": 0,
+          "deltaSessions": 2,
           "usersPerSession": 1,
           "suspicious": false
         },
         {
-          "country": "Spain",
-          "sessions": 3,
-          "users": 3,
-          "views": 3,
+          "country": "Argentina",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
           "viewsPerSession": 1,
-          "prevSessions": 7,
-          "deltaSessions": -4,
+          "prevSessions": 0,
+          "deltaSessions": 1,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Bangladesh",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 0,
+          "deltaSessions": 1,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Canada",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 2,
+          "deltaSessions": -1,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Ecuador",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 0,
+          "deltaSessions": 1,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Indonesia",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 0,
+          "deltaSessions": 1,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Mexico",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 0,
+          "deltaSessions": 1,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Netherlands",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 1,
+          "deltaSessions": 0,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Pakistan",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 0,
+          "deltaSessions": 1,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Panama",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 0,
+          "deltaSessions": 1,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Philippines",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 1,
+          "deltaSessions": 0,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Romania",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 0,
+          "deltaSessions": 1,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Thailand",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 0,
+          "deltaSessions": 1,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Türkiye",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 0,
+          "deltaSessions": 1,
           "usersPerSession": 1,
           "suspicious": false
         }
       ],
-      "countryCount": 47,
+      "countryCount": 26,
       "unknownCountry": {
-        "current": 2,
-        "previous": 3
+        "current": 0,
+        "previous": 0
       },
       "channels": {
         "current": {
-          "Direct": 9005,
-          "Organic Search": 882,
-          "Unassigned": 666,
-          "Referral": 562,
-          "Display": 251,
-          "Paid Search": 129,
-          "AI Assistant": 106,
-          "Paid Other": 90,
-          "Organic Social": 55,
-          "SMS": 52,
-          "Cross-network": 17,
-          "Organic Shopping": 3,
-          "Email": 1
+          "Direct": 1779,
+          "Organic Search": 139,
+          "Unassigned": 92,
+          "Referral": 87,
+          "Display": 45,
+          "Paid Search": 23,
+          "Paid Other": 13,
+          "AI Assistant": 12,
+          "Organic Social": 3,
+          "SMS": 3,
+          "Cross-network": 1
         },
         "previous": {
-          "Direct": 9187,
-          "Organic Search": 983,
-          "Unassigned": 731,
-          "Referral": 559,
-          "Display": 249,
-          "Paid Search": 162,
-          "Paid Other": 96,
-          "AI Assistant": 76,
-          "Organic Social": 73,
-          "SMS": 45,
-          "Cross-network": 25,
-          "Organic Video": 3,
-          "Organic Shopping": 1
+          "Direct": 900,
+          "Organic Search": 130,
+          "Unassigned": 94,
+          "Referral": 85,
+          "Display": 26,
+          "Paid Search": 18,
+          "AI Assistant": 13,
+          "Paid Other": 13,
+          "Organic Social": 9,
+          "SMS": 7
         }
       },
       "ai": {
         "channel": "AI Assistant",
-        "current": 106,
-        "previous": 76,
-        "organicCurrent": 882,
-        "organicPrevious": 983,
+        "current": 12,
+        "previous": 13,
+        "organicCurrent": 139,
+        "organicPrevious": 130,
         "engines": [
           {
             "engine": "ChatGPT",
-            "sessions": 75,
-            "prevSessions": 59
+            "sessions": 9,
+            "prevSessions": 12
           },
           {
             "engine": "Perplexity",
-            "sessions": 29,
-            "prevSessions": 8
+            "sessions": 2,
+            "prevSessions": 1
           },
           {
             "engine": "Gemini",
-            "sessions": 2,
-            "prevSessions": 9
+            "sessions": 1,
+            "prevSessions": 0
           }
         ],
         "landingPages": [
           {
             "path": "/",
             "url": "https://dl.dongascience.com/",
-            "sessions": 17,
-            "prevSessions": 22
-          },
-          {
-            "path": "/dl/search/tab/article",
-            "url": "https://dl.dongascience.com/dl/search/tab/article",
-            "sessions": 6,
-            "prevSessions": 2
-          },
-          {
-            "path": "/dl/search",
-            "url": "https://dl.dongascience.com/dl/search",
-            "sessions": 4,
+            "sessions": 1,
             "prevSessions": 1
           },
           {
-            "path": "/dl/ebook/detail/246",
-            "url": "https://dl.dongascience.com/dl/ebook/detail/246",
-            "sessions": 3,
-            "prevSessions": 0
-          },
-          {
-            "path": "/dl/magazine/detail/S200708N019",
-            "url": "https://dl.dongascience.com/dl/magazine/detail/S200708N019",
-            "sessions": 3,
-            "prevSessions": 0
-          },
-          {
-            "path": "/dl/magazine/detail/S201010N046",
-            "url": "https://dl.dongascience.com/dl/magazine/detail/S201010N046",
-            "sessions": 3,
-            "prevSessions": 0
-          },
-          {
-            "path": "/dl/magazine/tab/S",
-            "url": "https://dl.dongascience.com/dl/magazine/tab/S",
-            "sessions": 3,
-            "prevSessions": 3
-          },
-          {
-            "path": "/dl/cartoon/detail/48",
-            "url": "https://dl.dongascience.com/dl/cartoon/detail/48",
-            "sessions": 2,
+            "path": "/dl/ebook/detail/119",
+            "url": "https://dl.dongascience.com/dl/ebook/detail/119",
+            "sessions": 1,
             "prevSessions": 1
           },
           {
-            "path": "/dl/cartoon/detail/81",
-            "url": "https://dl.dongascience.com/dl/cartoon/detail/81",
-            "sessions": 2,
+            "path": "/dl/ebook/detail/132",
+            "url": "https://dl.dongascience.com/dl/ebook/detail/132",
+            "sessions": 1,
             "prevSessions": 0
           },
           {
-            "path": "/dl/magazine/detail/S201509N009",
-            "url": "https://dl.dongascience.com/dl/magazine/detail/S201509N009",
-            "sessions": 2,
+            "path": "/dl/magazine/detail/M202402N037",
+            "url": "https://dl.dongascience.com/dl/magazine/detail/M202402N037",
+            "sessions": 1,
+            "prevSessions": 0
+          },
+          {
+            "path": "/dl/magazine/detail/S202504N033",
+            "url": "https://dl.dongascience.com/dl/magazine/detail/S202504N033",
+            "sessions": 1,
+            "prevSessions": 0
+          },
+          {
+            "path": "/dl/magazine/detail/S202506N006",
+            "url": "https://dl.dongascience.com/dl/magazine/detail/S202506N006",
+            "sessions": 1,
+            "prevSessions": 0
+          },
+          {
+            "path": "/dl/magazine/tab/C",
+            "url": "https://dl.dongascience.com/dl/magazine/tab/C",
+            "sessions": 1,
+            "prevSessions": 0
+          },
+          {
+            "path": "/dl/search/tab/series",
+            "url": "https://dl.dongascience.com/dl/search/tab/series",
+            "sessions": 1,
+            "prevSessions": 0
+          },
+          {
+            "path": "/ko/news/78375",
+            "url": "https://dl.dongascience.com/ko/news/78375",
+            "sessions": 1,
+            "prevSessions": 0
+          },
+          {
+            "path": "/sub/experience",
+            "url": "https://dl.dongascience.com/sub/experience",
+            "sessions": 1,
             "prevSessions": 0
           }
         ]
@@ -847,418 +837,348 @@
         "dsstore.dongascience.com"
       ],
       "sessions": {
-        "current": 38101,
-        "previous": 33070
+        "current": 4549,
+        "previous": 5263
       },
       "countries": [
         {
           "country": "South Korea",
-          "sessions": 36685,
-          "users": 29613,
-          "views": 97581,
-          "viewsPerSession": 2.66,
-          "prevSessions": 32072,
-          "deltaSessions": 4613,
-          "usersPerSession": 0.807,
+          "sessions": 4442,
+          "users": 3975,
+          "views": 11935,
+          "viewsPerSession": 2.69,
+          "prevSessions": 4981,
+          "deltaSessions": -539,
+          "usersPerSession": 0.895,
           "suspicious": false
         },
         {
           "country": "United States",
-          "sessions": 885,
-          "users": 883,
-          "views": 1282,
-          "viewsPerSession": 1.45,
-          "prevSessions": 623,
-          "deltaSessions": 262,
-          "usersPerSession": 0.998,
-          "suspicious": false
-        },
-        {
-          "country": "India",
-          "sessions": 96,
-          "users": 95,
-          "views": 101,
-          "viewsPerSession": 1.05,
-          "prevSessions": 60,
-          "deltaSessions": 36,
-          "usersPerSession": 0.99,
+          "sessions": 69,
+          "users": 69,
+          "views": 114,
+          "viewsPerSession": 1.65,
+          "prevSessions": 151,
+          "deltaSessions": -82,
+          "usersPerSession": 1,
           "suspicious": false
         },
         {
           "country": "Japan",
-          "sessions": 66,
-          "users": 61,
-          "views": 104,
-          "viewsPerSession": 1.58,
-          "prevSessions": 74,
-          "deltaSessions": -8,
-          "usersPerSession": 0.924,
-          "suspicious": false
-        },
-        {
-          "country": "Singapore",
-          "sessions": 54,
-          "users": 54,
-          "views": 57,
-          "viewsPerSession": 1.06,
-          "prevSessions": 33,
-          "deltaSessions": 21,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "Ireland",
-          "sessions": 40,
-          "users": 40,
-          "views": 40,
-          "viewsPerSession": 1,
-          "prevSessions": 32,
-          "deltaSessions": 8,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "Sweden",
-          "sessions": 37,
-          "users": 37,
-          "views": 41,
-          "viewsPerSession": 1.11,
-          "prevSessions": 28,
-          "deltaSessions": 9,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "United Kingdom",
-          "sessions": 29,
-          "users": 29,
-          "views": 31,
-          "viewsPerSession": 1.07,
-          "prevSessions": 13,
-          "deltaSessions": 16,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "France",
-          "sessions": 28,
-          "users": 22,
-          "views": 49,
-          "viewsPerSession": 1.75,
-          "prevSessions": 4,
-          "deltaSessions": 24,
-          "usersPerSession": 0.786,
-          "suspicious": false
-        },
-        {
-          "country": "Germany",
-          "sessions": 28,
-          "users": 27,
-          "views": 28,
-          "viewsPerSession": 1,
-          "prevSessions": 3,
-          "deltaSessions": 25,
-          "usersPerSession": 0.964,
-          "suspicious": false
-        },
-        {
-          "country": "Hong Kong",
-          "sessions": 20,
-          "users": 20,
-          "views": 22,
-          "viewsPerSession": 1.1,
-          "prevSessions": 6,
-          "deltaSessions": 14,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "Vietnam",
-          "sessions": 16,
-          "users": 16,
-          "views": 22,
-          "viewsPerSession": 1.38,
-          "prevSessions": 16,
-          "deltaSessions": 0,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "Indonesia",
-          "sessions": 12,
-          "users": 12,
-          "views": 17,
-          "viewsPerSession": 1.42,
-          "prevSessions": 6,
-          "deltaSessions": 6,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "Canada",
-          "sessions": 11,
-          "users": 11,
-          "views": 62,
-          "viewsPerSession": 5.64,
-          "prevSessions": 13,
-          "deltaSessions": -2,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "Malaysia",
-          "sessions": 9,
-          "users": 7,
-          "views": 54,
-          "viewsPerSession": 6,
-          "prevSessions": 2,
-          "deltaSessions": 7,
-          "usersPerSession": 0.778,
-          "suspicious": false
-        },
-        {
-          "country": "Philippines",
-          "sessions": 9,
-          "users": 7,
-          "views": 21,
-          "viewsPerSession": 2.33,
-          "prevSessions": 5,
-          "deltaSessions": 4,
-          "usersPerSession": 0.778,
-          "suspicious": false
-        },
-        {
-          "country": "Thailand",
-          "sessions": 9,
-          "users": 9,
-          "views": 46,
-          "viewsPerSession": 5.11,
-          "prevSessions": 8,
-          "deltaSessions": 1,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "China",
-          "sessions": 7,
-          "users": 7,
+          "sessions": 10,
+          "users": 10,
           "views": 11,
-          "viewsPerSession": 1.57,
-          "prevSessions": 8,
-          "deltaSessions": -1,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "Australia",
-          "sessions": 5,
-          "users": 5,
-          "views": 5,
-          "viewsPerSession": 1,
-          "prevSessions": 6,
-          "deltaSessions": -1,
-          "usersPerSession": 1,
-          "suspicious": false
-        },
-        {
-          "country": "United Arab Emirates",
-          "sessions": 5,
-          "users": 3,
-          "views": 12,
-          "viewsPerSession": 2.4,
-          "prevSessions": 3,
-          "deltaSessions": 2,
-          "usersPerSession": 0.6,
-          "suspicious": false
-        },
-        {
-          "country": "Pakistan",
-          "sessions": 4,
-          "users": 4,
-          "views": 4,
-          "viewsPerSession": 1,
-          "prevSessions": 1,
+          "viewsPerSession": 1.1,
+          "prevSessions": 7,
           "deltaSessions": 3,
           "usersPerSession": 1,
           "suspicious": false
         },
         {
-          "country": "Taiwan",
+          "country": "China",
+          "sessions": 4,
+          "users": 3,
+          "views": 36,
+          "viewsPerSession": 9,
+          "prevSessions": 1,
+          "deltaSessions": 3,
+          "usersPerSession": 0.75,
+          "suspicious": false
+        },
+        {
+          "country": "Malaysia",
+          "sessions": 4,
+          "users": 2,
+          "views": 8,
+          "viewsPerSession": 2,
+          "prevSessions": 1,
+          "deltaSessions": 3,
+          "usersPerSession": 0.5,
+          "suspicious": false
+        },
+        {
+          "country": "Singapore",
           "sessions": 4,
           "users": 4,
-          "views": 6,
+          "views": 4,
+          "viewsPerSession": 1,
+          "prevSessions": 8,
+          "deltaSessions": -4,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Germany",
+          "sessions": 2,
+          "users": 2,
+          "views": 3,
           "viewsPerSession": 1.5,
+          "prevSessions": 13,
+          "deltaSessions": -11,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Thailand",
+          "sessions": 2,
+          "users": 2,
+          "views": 2,
+          "viewsPerSession": 1,
           "prevSessions": 5,
-          "deltaSessions": -1,
+          "deltaSessions": -3,
           "usersPerSession": 1,
           "suspicious": false
         },
         {
           "country": "Albania",
-          "sessions": 3,
-          "users": 3,
-          "views": 3,
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
           "viewsPerSession": 1,
-          "prevSessions": 11,
+          "prevSessions": 0,
+          "deltaSessions": 1,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Brazil",
+          "sessions": 1,
+          "users": 1,
+          "views": 4,
+          "viewsPerSession": 4,
+          "prevSessions": 1,
+          "deltaSessions": 0,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Canada",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 2,
+          "deltaSessions": -1,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Guam",
+          "sessions": 1,
+          "users": 1,
+          "views": 2,
+          "viewsPerSession": 2,
+          "prevSessions": 0,
+          "deltaSessions": 1,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "India",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 28,
+          "deltaSessions": -27,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Ireland",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 9,
           "deltaSessions": -8,
           "usersPerSession": 1,
           "suspicious": false
         },
         {
-          "country": "Italy",
-          "sessions": 3,
-          "users": 3,
-          "views": 3,
-          "viewsPerSession": 1,
-          "prevSessions": 1,
-          "deltaSessions": 2,
+          "country": "Philippines",
+          "sessions": 1,
+          "users": 1,
+          "views": 4,
+          "viewsPerSession": 4,
+          "prevSessions": 4,
+          "deltaSessions": -3,
           "usersPerSession": 1,
           "suspicious": false
         },
         {
-          "country": "Argentina",
-          "sessions": 2,
-          "users": 2,
-          "views": 2,
+          "country": "Portugal",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
           "viewsPerSession": 1,
-          "prevSessions": 2,
+          "prevSessions": 0,
+          "deltaSessions": 1,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Sweden",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 14,
+          "deltaSessions": -13,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Taiwan",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 1,
           "deltaSessions": 0,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "United Kingdom",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 10,
+          "deltaSessions": -9,
+          "usersPerSession": 1,
+          "suspicious": false
+        },
+        {
+          "country": "Vietnam",
+          "sessions": 1,
+          "users": 1,
+          "views": 1,
+          "viewsPerSession": 1,
+          "prevSessions": 4,
+          "deltaSessions": -3,
           "usersPerSession": 1,
           "suspicious": false
         }
       ],
-      "countryCount": 43,
+      "countryCount": 20,
       "unknownCountry": {
-        "current": 14,
-        "previous": 10
+        "current": 0,
+        "previous": 3
       },
       "channels": {
         "current": {
-          "Display": 20418,
-          "Unassigned": 5348,
-          "Direct": 5214,
-          "Organic Search": 1437,
-          "SMS": 1158,
-          "Paid Other": 1007,
-          "Paid Search": 806,
-          "Organic Social": 800,
-          "Cross-network": 777,
-          "Referral": 351,
-          "AI Assistant": 165,
-          "Organic Shopping": 132,
-          "Paid Shopping": 29,
-          "Paid Video": 6,
-          "Email": 4,
-          "Organic Video": 2
+          "Display": 2606,
+          "Unassigned": 614,
+          "Direct": 462,
+          "Organic Search": 282,
+          "SMS": 142,
+          "Paid Search": 131,
+          "Paid Other": 123,
+          "Cross-network": 84,
+          "Referral": 41,
+          "AI Assistant": 35,
+          "Organic Social": 35,
+          "Organic Shopping": 18,
+          "Paid Shopping": 5
         },
         "previous": {
-          "Display": 18894,
-          "Unassigned": 4905,
-          "Direct": 3511,
-          "Organic Search": 1516,
-          "Cross-network": 1050,
-          "Paid Other": 990,
-          "Paid Search": 819,
-          "SMS": 531,
-          "Organic Social": 400,
-          "Referral": 379,
-          "AI Assistant": 145,
-          "Organic Shopping": 52,
-          "Paid Shopping": 20,
-          "Paid Video": 20,
-          "Organic Video": 6,
-          "Affiliates": 2,
-          "Mobile Push Notifications": 2
+          "Display": 3276,
+          "Unassigned": 575,
+          "Direct": 524,
+          "Organic Search": 220,
+          "Cross-network": 165,
+          "Paid Other": 154,
+          "Paid Search": 125,
+          "SMS": 104,
+          "Organic Social": 59,
+          "Referral": 52,
+          "AI Assistant": 34,
+          "Organic Shopping": 11,
+          "Email": 2,
+          "Paid Shopping": 2,
+          "Paid Video": 1
         }
       },
       "ai": {
         "channel": "AI Assistant",
-        "current": 165,
-        "previous": 145,
-        "organicCurrent": 1437,
-        "organicPrevious": 1516,
+        "current": 35,
+        "previous": 34,
+        "organicCurrent": 282,
+        "organicPrevious": 220,
         "engines": [
           {
             "engine": "ChatGPT",
-            "sessions": 131,
-            "prevSessions": 122
+            "sessions": 30,
+            "prevSessions": 30
           },
           {
             "engine": "Gemini",
-            "sessions": 34,
-            "prevSessions": 19
-          },
-          {
-            "engine": "Perplexity",
-            "sessions": 0,
-            "prevSessions": 3
-          },
-          {
-            "engine": "Claude",
-            "sessions": 0,
-            "prevSessions": 1
+            "sessions": 5,
+            "prevSessions": 4
           }
         ],
         "landingPages": [
           {
             "path": "/sub/category/TuCmtEyj",
             "url": "https://dsstore.dongascience.com/sub/category/TuCmtEyj",
-            "sessions": 18,
-            "prevSessions": 12
-          },
-          {
-            "path": "/",
-            "url": "https://dsstore.dongascience.com/",
-            "sessions": 16,
-            "prevSessions": 19
-          },
-          {
-            "path": "/promotion/landing",
-            "url": "https://dsstore.dongascience.com/promotion/landing",
-            "sessions": 15,
-            "prevSessions": 3
-          },
-          {
-            "path": "/sub/category/LXxs4utF",
-            "url": "https://dsstore.dongascience.com/sub/category/LXxs4utF",
             "sessions": 6,
-            "prevSessions": 2
+            "prevSessions": 4
           },
           {
             "path": "/product/r2E1slPU",
             "url": "https://dsstore.dongascience.com/product/r2E1slPU",
-            "sessions": 4,
-            "prevSessions": 2
+            "sessions": 3,
+            "prevSessions": 0
           },
           {
-            "path": "/sub/category/IDtfyIaM",
-            "url": "https://dsstore.dongascience.com/sub/category/IDtfyIaM",
-            "sessions": 4,
-            "prevSessions": 0
+            "path": "/promotion/landing",
+            "url": "https://dsstore.dongascience.com/promotion/landing",
+            "sessions": 2,
+            "prevSessions": 2
           },
           {
             "path": "/sub/experience",
             "url": "https://dsstore.dongascience.com/sub/experience",
-            "sessions": 4,
-            "prevSessions": 0
-          },
-          {
-            "path": "/sub/secret-note/view/5411",
-            "url": "https://dsstore.dongascience.com/sub/secret-note/view/5411",
-            "sessions": 4,
-            "prevSessions": 0
+            "sessions": 2,
+            "prevSessions": 3
           },
           {
             "path": "/subscription",
             "url": "https://dsstore.dongascience.com/subscription",
-            "sessions": 4,
-            "prevSessions": 11
+            "sessions": 2,
+            "prevSessions": 1
           },
           {
-            "path": "/product/20100122",
-            "url": "https://dsstore.dongascience.com/product/20100122",
-            "sessions": 3,
-            "prevSessions": 3
+            "path": "/",
+            "url": "https://dsstore.dongascience.com/",
+            "sessions": 1,
+            "prevSessions": 2
+          },
+          {
+            "path": "/product/20100120",
+            "url": "https://dsstore.dongascience.com/product/20100120",
+            "sessions": 1,
+            "prevSessions": 0
+          },
+          {
+            "path": "/product/22110058",
+            "url": "https://dsstore.dongascience.com/product/22110058",
+            "sessions": 1,
+            "prevSessions": 0
+          },
+          {
+            "path": "/product/23040001",
+            "url": "https://dsstore.dongascience.com/product/23040001",
+            "sessions": 1,
+            "prevSessions": 0
+          },
+          {
+            "path": "/product/23040002",
+            "url": "https://dsstore.dongascience.com/product/23040002",
+            "sessions": 1,
+            "prevSessions": 2
           }
         ]
       }
